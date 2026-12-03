@@ -49,6 +49,8 @@ export async function runReengageBatch(
   now: Date = new Date(),
   log: (m: string) => void = () => undefined,
   limit: number = DEFAULT_LIMIT,
+  /** true = ignora a trava de 14 dias (refaz rascunhos já gerados, ex.: após ajustar o prompt). */
+  force: boolean = false,
 ): Promise<ReengageRunResult> {
   // Sem o webhook de IA não há como gerar rascunho — não marca nada.
   if (!env().N8N_AI_WEBHOOK_URL) {
@@ -58,13 +60,16 @@ export async function runReengageBatch(
   const cooledBefore = new Date(now.getTime() - COOLED_DAYS * DAY_MS);
   const cooldownBefore = new Date(now.getTime() - COOLDOWN_DAYS * DAY_MS);
 
-  // Comum aos dois grupos: tem dono, tem conversa, não está perdido e não teve
-  // rascunho de retomada recente.
+  // Trava de dedup (pulada quando force=true).
+  const freshDraft = force ? undefined : or(isNull(leads.reengageDraftAt), lt(leads.reengageDraftAt, cooldownBefore));
+
+  // Comum aos dois grupos: tem dono, tem conversa, não está perdido e (salvo force)
+  // não teve rascunho de retomada recente.
   const common = and(
     isNotNull(leads.brokerId),
     isNotNull(leads.chatwootConversationId),
     isNull(leads.lostAt),
-    or(isNull(leads.reengageDraftAt), lt(leads.reengageDraftAt, cooldownBefore)),
+    freshDraft,
   );
 
   // Grupo 1 — terminou a régua sem responder (Lead Frio, nunca respondeu).

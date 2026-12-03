@@ -57,9 +57,10 @@ export default async function internalRoutes(app: FastifyInstance) {
    * que não responderam a régua e os que esfriaram em atendimento. ?limit=N
    * ajusta o teto do lote.
    */
-  app.post<{ Querystring: { limit?: string } }>('/internal/retomada/run', async (req) => {
+  app.post<{ Querystring: { limit?: string; force?: string } }>('/internal/retomada/run', async (req) => {
     const limit = req.query.limit ? Number(req.query.limit) : undefined;
-    return runReengageBatch(new Date(), req.log.info.bind(req.log), Number.isFinite(limit) ? limit : undefined);
+    const force = req.query.force === '1' || req.query.force === 'true';
+    return runReengageBatch(new Date(), req.log.info.bind(req.log), Number.isFinite(limit) ? limit : undefined, force);
   });
 
   /** Coletor de leads do Meta. ?minutes=N amplia a janela (recuperação de leads antigos). */
