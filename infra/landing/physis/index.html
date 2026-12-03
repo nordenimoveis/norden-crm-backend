@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physis Place · Centro</title>
+<meta name="description" content="Physis Place — 43 residências de baixa densidade no Centro de Florianópolis, a minutos da Beira-Mar Norte. Arquitetura Leo Maia, incorporação CBA. Entrega em fevereiro de 2028.">
+<meta property="og:title" content="Physis Place · Centro de Florianópolis">
+<meta property="og:description" content="Seu refúgio urbano: 43 residências, pocket park, wellness e lazer completo, no coração de Florianópolis.">
+<meta property="og:image" content="img/fachada.jpg">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NJSG86T');</script>
+<!-- End Google Tag Manager -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  /* Visual de marca único (não reage a tema claro/escuro) — real estate de alto padrão.
+     Bandas escuras cinematográficas alternadas com bandas claras "areia". */
+  :root{
+    --ink:#121418;          /* carvão azulado (fundo marca — céu/noite) */
+    --ink-2:#181B20;        /* bloco escuro alterno */
+    --sand:#F2EFE9;         /* claro (banda clara) */
+    --sand-2:#E7E2D8;
+    --fg:#EFF1F4;           /* texto sobre escuro */
+    --fg-ink:#23262B;       /* texto sobre claro */
+    --muted:#99A0AB;        /* texto secundário frio */
+    --muted-ink:#636873;
+    --brass:#C4A569;        /* latão/dourado (acento, do entardecer) */
+    --brass-soft:#D8C39A;
+    --line:rgba(196,165,105,.28);
+    --line-ink:rgba(35,38,43,.14);
+    color-scheme: dark;
+    --maxw:1180px;
+    --gutter:clamp(1rem,5vw,3.5rem);
+    --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ink);color:var(--fg);font-family:var(--f-body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+  p{margin:0}
+  a{color:inherit}
+  .eyebrow{font-family:var(--f-body);font-weight:500;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* ---- Top bar ---- */
+  .topbar{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.9rem var(--gutter);padding-top:calc(.9rem + env(safe-area-inset-top,0px));
+    background:linear-gradient(to bottom,rgba(8,10,14,.72),rgba(8,10,14,0));transition:background .3s}
+  .topbar.solid{background:rgba(18,20,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brandmark{display:flex;align-items:center;gap:.6rem;line-height:1}
+  .brandmark svg{width:30px;height:auto;color:var(--brass)}
+  .brandmark b{font-family:var(--f-display);font-weight:500;font-size:1.3rem;letter-spacing:.46em;padding-left:.46em}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-body);font-weight:500;font-size:.82rem;
+    letter-spacing:.06em;text-decoration:none;padding:.7rem 1.25rem;border-radius:2px;transition:all .25s;cursor:pointer;border:1px solid transparent}
+  .btn-brass{background:var(--brass);color:#17140c}
+  .btn-brass:hover{background:var(--brass-soft)}
+  .btn-ghost{border-color:var(--line);color:var(--fg)}
+  .btn-ghost:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .topbar .btn{padding:.6rem 1.05rem}
+  @media(max-width:620px){.topbar .btn-label-long{display:none}}
+
+  /* ---- Hero ---- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-img{position:absolute;inset:0}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-img::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(10,12,16,.88) 2%,rgba(10,12,16,.26) 44%,rgba(10,12,16,.42) 100%)}
+  .hero-inner{position:relative;z-index:2;padding-block:clamp(2.5rem,7vh,6rem);width:100%}
+  .hero .mark{color:var(--brass);width:clamp(46px,8vw,70px);height:auto;margin-bottom:1.2rem}
+  .hero h1{font-size:clamp(3.6rem,14vw,9rem);font-weight:300;letter-spacing:.18em;line-height:.9;padding-left:.18em}
+  .hero .tagline{font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(1.3rem,3.6vw,2.1rem);color:var(--brass-soft);margin-top:.9rem}
+  .hero .sub{max-width:38ch;color:var(--fg);opacity:.9;margin-top:1.1rem;font-size:clamp(.98rem,2.4vw,1.1rem)}
+  .hero .meta{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--brass)}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+
+  /* ---- Section rhythm ---- */
+  section{padding-block:clamp(3.5rem,9vw,7rem)}
+  .band-light{background:var(--sand);color:var(--fg-ink)}
+  .band-light .eyebrow{color:#9a7b33}
+  .band-ink2{background:var(--ink-2)}
+  .lede{font-family:var(--f-display);font-weight:300;font-size:clamp(1.6rem,4.5vw,2.9rem);line-height:1.22;max-width:20ch}
+  .measure{max-width:60ch}
+  .stack{display:flex;flex-direction:column;gap:1.1rem}
+  .section-head{display:flex;flex-direction:column;gap:.9rem;margin-bottom:2.4rem}
+
+  /* manifesto */
+  .manifesto{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start}
+  @media(min-width:800px){.manifesto{grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:center}}
+
+  /* tags */
+  .tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .tag{border:1px solid var(--line-ink);color:var(--muted-ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:.5rem .95rem;border-radius:2px}
+  .band-ink2 .tag,.tag.on-dark{border-color:var(--line);color:var(--muted)}
+
+  /* split (arquitetura / edifício) */
+  .split{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:center}
+  @media(min-width:860px){.split{grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,4.5rem)}
+    .split.rev .split-media{order:2}}
+  .split-media{border-radius:3px;overflow:hidden;background:#000}
+  .split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  @media(min-width:860px){.split-media img{aspect-ratio:5/6;max-height:660px}}
+
+  /* números do edifício */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:2.2rem}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--ink);padding:1.6rem 1.2rem;text-align:center;display:flex;flex-direction:column;gap:.35rem}
+  .band-ink2 .stat{background:var(--ink-2)}
+  .stat .n{font-family:var(--f-display);font-size:clamp(2rem,5.5vw,3rem);font-weight:300;color:var(--brass-soft);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* lazer (planta + lista) */
+  .amen{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,5vw,3.5rem);align-items:center}
+  @media(min-width:860px){.amen{grid-template-columns:.9fr 1.1fr}}
+  .amen-fig{margin:0;background:#fff;border:1px solid var(--line-ink);border-radius:3px;padding:clamp(1rem,3vw,1.6rem)}
+  .amen-fig img{width:100%;height:auto;object-fit:contain}
+  .amen-list{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}
+  @media(max-width:460px){.amen-list{grid-template-columns:1fr}}
+  .amen-list div{display:flex;align-items:baseline;gap:.6rem;font-size:1rem;color:var(--fg-ink)}
+  .band-ink2 .amen-list div{color:var(--fg)}
+  .amen-list .mk{color:var(--brass);font-family:var(--f-display);font-size:1.1rem;line-height:1}
+  .amen-sub{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b33;margin:1.6rem 0 .4rem;grid-column:1/-1}
+  .band-ink2 .amen-sub{color:var(--brass)}
+
+  /* tipologias */
+  .plan-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:2.2rem}
+  @media(min-width:680px){.plan-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.plan-grid{grid-template-columns:repeat(4,1fr)}}
+  .plan{border:1px solid var(--line);border-radius:3px;padding:1.5rem 1.4rem 1.6rem;background:var(--ink-2);display:flex;flex-direction:column;gap:.5rem}
+  .plan .pt{font-family:var(--f-display);font-size:1.5rem;color:var(--fg)}
+  .plan .pa{color:var(--brass-soft);font-size:.92rem;font-weight:400}
+  .plan .pm{color:var(--muted);font-size:.86rem;line-height:1.6;margin-top:.2rem}
+  .type-row{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2rem;color:var(--muted);font-size:.9rem}
+  .type-row b{color:var(--fg);font-weight:500}
+
+  /* cobertura destaque */
+  .feature{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,5vw,3rem);align-items:center;margin-top:clamp(2.4rem,6vw,3.6rem)}
+  @media(min-width:860px){.feature{grid-template-columns:1fr 1fr}}
+  .feature-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(1rem,3vw,1.6rem)}
+  .feature-fig img{width:100%;height:auto;max-height:560px;object-fit:contain}
+
+  /* modelo cotas */
+  .model{display:grid;grid-template-columns:1fr;gap:1.4rem}
+  @media(min-width:820px){.model{grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,4rem);align-items:center}}
+  .model-points{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.4rem}
+  .mp{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+  .mp .mk{font-family:var(--f-display);color:var(--brass);font-size:1.4rem;line-height:1.2;min-width:1.4rem}
+  .price-card{border:1px solid var(--line);border-radius:3px;padding:clamp(1.6rem,4vw,2.4rem);background:var(--ink-2);text-align:center}
+  .price-card .k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .price-card .v{font-family:var(--f-display);font-size:clamp(2rem,6.5vw,3rem);color:var(--brass-soft);line-height:1.05;margin:.4rem 0 .2rem}
+  .price-card .v2{font-family:var(--f-display);font-size:1.25rem;color:var(--fg);margin-top:.6rem}
+  .price-card .f{color:var(--muted);font-size:.82rem;max-width:36ch;margin-inline:auto;margin-top:.5rem}
+
+  /* composição do fluxo */
+  .flow{margin-top:clamp(2rem,5vw,3rem);border-top:1px solid var(--line-ink);padding-top:clamp(1.6rem,4vw,2.4rem)}
+  .flow .fh{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b33;margin-bottom:1.3rem}
+  .flow-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);border-radius:3px;overflow:hidden}
+  @media(min-width:760px){.flow-steps{grid-template-columns:repeat(4,1fr)}}
+  .fstep{background:var(--sand);padding:clamp(1.2rem,3vw,1.6rem) 1.1rem;display:flex;flex-direction:column;gap:.3rem}
+  .fstep .fn{font-family:var(--f-display);font-size:clamp(1.8rem,5vw,2.4rem);color:var(--fg-ink);line-height:1;font-variant-numeric:tabular-nums}
+  .fstep .fl{font-size:.82rem;color:var(--muted-ink);letter-spacing:.03em}
+  .flow .fnote{color:var(--muted-ink);font-size:.82rem;margin-top:1.1rem;max-width:74ch;line-height:1.7}
+
+  /* CTA final */
+  .cta{position:relative;overflow:hidden;text-align:center}
+  .cta-bg{position:absolute;inset:0;z-index:0}
+  .cta-bg img{width:100%;height:100%;object-fit:cover}
+  .cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,16,.82),rgba(10,12,16,.9))}
+  .cta .wrap{position:relative;z-index:2}
+  .cta h2{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:300}
+  .cta .phone{display:inline-block;margin-top:.4rem;font-family:var(--f-display);font-size:clamp(1.4rem,4vw,2rem);color:var(--brass-soft);letter-spacing:.04em}
+  .cta .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
+  .cta .note{color:var(--muted);font-size:.82rem;margin-top:1.3rem}
+
+  /* footer */
+  footer{background:#0D0F12;color:var(--muted);padding-block:clamp(2.5rem,6vw,4rem);font-size:.86rem}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr}}
+  footer .brandmark b{color:var(--fg)}
+  footer h4{font-family:var(--f-body);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:0 0 .7rem}
+  footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--brass-soft)}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.08);margin-top:2.2rem;padding-top:1.4rem;font-size:.74rem;line-height:1.7;color:#636873}
+
+  /* Norden */
+  .byline{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .byline b{color:var(--brass-soft);font-weight:500}
+  @media(max-width:760px){.byline{display:none}}
+  .topbar-right{display:flex;align-items:center;gap:1.1rem}
+  .social{display:flex;gap:.55rem;flex-wrap:wrap}
+  .social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--muted);transition:all .2s;text-decoration:none}
+  .social a:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .social svg{width:18px;height:18px}
+  .norden-foot{display:flex;flex-direction:column;gap:.5rem}
+  .norden-foot .handle{color:var(--fg)}
+
+  /* botão flutuante WhatsApp */
+  .wa-float{position:fixed;right:clamp(1rem,4vw,1.6rem);z-index:60;
+    bottom:calc(clamp(1rem,4vw,1.6rem) + env(safe-area-inset-bottom,0px));
+    display:inline-flex;align-items:center;gap:.55rem;height:56px;padding:0 18px;border-radius:999px;
+    background:#25D366;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.30);
+    font-family:var(--f-body);font-weight:600;font-size:.92rem;transition:transform .2s,box-shadow .2s}
+  .wa-float:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.36)}
+  .wa-float svg{width:27px;height:27px;flex:none}
+  @media(max-width:620px){.wa-float{padding:0;width:56px;justify-content:center}.wa-float .wa-label{display:none}}
+  @media(prefers-reduced-motion:no-preference){.wa-float{animation:waIn .4s ease .8s both}}
+  @keyframes waIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+
+  /* ---- Lightbox (ampliar imagens) ---- */
+  .zoomable{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    background:rgba(8,10,14,.95);padding:clamp(.5rem,3vw,2rem);overflow:auto;overscroll-behavior:contain}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:3px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55);cursor:zoom-in;background:#fff}
+  .lb img.zoom{max-width:none;max-height:none;cursor:zoom-out}
+  .lb-close{position:fixed;top:clamp(.6rem,2vw,1.2rem);right:clamp(.6rem,2vw,1.2rem);z-index:210;
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(18,20,24,.82);
+    color:var(--fg);font-size:1.5rem;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:all .2s}
+  .lb-close:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .lb-hint{position:fixed;bottom:clamp(.8rem,3vw,1.6rem);left:50%;transform:translateX(-50%);z-index:210;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+  /* selo "ampliar" nas figuras de planta */
+  .amen-fig,.feature-fig{position:relative}
+  .zoom-badge{position:absolute;top:.7rem;right:.7rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;
+    padding:.4rem .65rem;border-radius:999px;background:rgba(18,20,24,.74);color:var(--fg);
+    font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+  .zoom-badge svg{width:13px;height:13px;stroke:currentColor;fill:none}
+
+
+  /* ================= Physis: complementos ================= */
+  .brandmark{text-decoration:none}
+  .topbar .btn{white-space:nowrap}
+  :root{ --leaf:#16241C; }   /* verde-floresta muito escuro: eco discreto da marca Physis */
+  .hero h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:clamp(.78rem,2vw,.95rem);letter-spacing:.62em;
+    color:var(--brass-soft);margin-top:1rem;padding-left:.2em}
+  .hero-img img{object-position:center 40%}
+  .hero-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,12,16,.72) 0%,rgba(10,12,16,.38) 45%,rgba(10,12,16,0) 75%)}
+  .hero-img::after{z-index:1}
+
+  /* banda "folha" — significado do nome */
+  .band-leaf{position:relative;overflow:hidden;background:var(--leaf)}
+  .band-leaf .bg{position:absolute;inset:0;z-index:0}
+  .band-leaf .bg img{width:100%;height:100%;object-fit:cover;opacity:.9}
+  .band-leaf .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,18,13,.93) 30%,rgba(10,18,13,.70))}
+  .band-leaf .wrap{position:relative;z-index:2}
+  .quote{font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(1.35rem,3.6vw,2.1rem);line-height:1.35;max-width:34ch;color:var(--fg)}
+  .quote-by{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-soft);margin-top:1rem}
+  .pillars{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2.2rem;font-family:var(--f-display);font-size:clamp(1.2rem,3vw,1.6rem);color:var(--brass-soft)}
+  .pillars span{display:inline-flex;align-items:center;gap:.9rem}
+  .pillars span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.7}
+
+  /* pontos numerados (arquitetura) */
+  .points{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.6rem}
+  .pt-row{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;color:var(--muted)}
+  .pt-row .mk{font-family:var(--f-display);color:var(--brass);font-size:1.35rem;line-height:1.15;min-width:1.6rem}
+  .pt-row b{color:var(--fg);font-weight:500}
+
+  /* um dia no Centro */
+  .day{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:2.4rem}
+  @media(min-width:560px){.day{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.day{grid-template-columns:repeat(4,1fr)}}
+  .slot{background:rgba(18,20,24,.86);padding:1.3rem 1.2rem;display:flex;gap:1rem;align-items:baseline;backdrop-filter:blur(2px)}
+  .slot .h{font-family:var(--f-display);font-size:2rem;font-weight:300;color:var(--brass-soft);line-height:1;min-width:2.6ch;font-variant-numeric:tabular-nums}
+  .slot p{font-size:.9rem;color:var(--fg);opacity:.88;line-height:1.55}
+  .loc-band{position:relative;overflow:hidden}
+  .loc-band .bg{position:absolute;inset:0;z-index:0}
+  .loc-band .bg img{width:100%;height:100%;object-fit:cover}
+  .loc-band .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,16,.78),rgba(10,12,16,.9))}
+  .loc-band .wrap{position:relative;z-index:2}
+  .address{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.2rem;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+  .address::before{content:"";width:26px;height:1px;background:var(--brass)}
+
+  /* galerias (mundos do Physis) */
+  .world{margin-top:clamp(3rem,7vw,4.6rem)}
+  .world:first-of-type{margin-top:0}
+  .world-head{display:grid;grid-template-columns:1fr;gap:.6rem 2rem;align-items:end;margin-bottom:1.4rem}
+  @media(min-width:860px){.world-head{grid-template-columns:1fr 1.1fr}}
+  .world-head h3{font-size:clamp(1.8rem,4.6vw,2.6rem);font-weight:400}
+  .world-head h3 em{font-style:italic;font-weight:300;color:#9a7b33}
+  .world-head p{color:var(--muted-ink);max-width:52ch}
+  .world-items{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-ink);margin-top:.5rem}
+  .gal{display:grid;grid-template-columns:1fr;gap:.8rem}
+  @media(min-width:700px){.gal{grid-template-columns:repeat(6,1fr)}
+    .gal .w2{grid-column:span 2}.gal .w3{grid-column:span 3}.gal .w4{grid-column:span 4}.gal .w6{grid-column:span 6}}
+  .gal figure{margin:0;position:relative;border-radius:3px;overflow:hidden;background:#d9d4ca}
+  .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;transition:transform .6s ease}
+  @media(min-width:700px){.gal .tall img{aspect-ratio:auto;min-height:100%}}
+  .gal figure:hover img{transform:scale(1.025)}
+  .gal figcaption{position:absolute;left:0;bottom:0;padding:.55rem .85rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;
+    background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));width:100%;pointer-events:none}
+
+  /* plantas por tipologia */
+  .types{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:2.2rem}
+  @media(min-width:900px){.types{grid-template-columns:repeat(2,1fr)}}
+  .type{border:1px solid var(--line);border-radius:3px;background:var(--ink-2);display:flex;flex-direction:column;overflow:hidden}
+  .type figure{margin:0;background:#fff;padding:clamp(.8rem,2.5vw,1.2rem);position:relative;aspect-ratio:16/10;display:grid;place-items:center}
+  .type figure img{max-width:100%;max-height:100%;object-fit:contain}
+  .type .tx{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.4rem}
+  .type .pt{font-family:var(--f-display);font-size:1.55rem;color:var(--fg);line-height:1.15}
+  .type .pa{color:var(--brass-soft);font-size:.92rem;font-weight:400}
+  .type .pm{color:var(--muted);font-size:.86rem;line-height:1.6}
+  .type .units{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .type-more{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:1.4rem}
+  @media(min-width:760px){.type-more{grid-template-columns:repeat(2,1fr)}}
+  .type-more div{background:var(--ink-2);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.25rem}
+  .type-more b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--fg)}
+  .type-more span{color:var(--muted);font-size:.86rem}
+  .type figure.zoomable-wrap{cursor:zoom-in}
+
+  /* ficha técnica */
+  .spec{display:grid;grid-template-columns:1fr;gap:0;margin-top:1.6rem;border-top:1px solid var(--line-ink)}
+  @media(min-width:760px){.spec{grid-template-columns:repeat(2,1fr);column-gap:3rem}}
+  .spec div{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line-ink);font-size:.94rem}
+  .spec dt{color:var(--muted-ink)}
+  .spec dd{margin:0;color:var(--fg-ink);font-weight:400;text-align:right}
+</style>
+
+<!-- Medição 100% pelo Google Tag Manager (GTM-NJSG86T).
+     O clique no WhatsApp empurra o evento "contato_whatsapp" no dataLayer. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function trackWhats(){
+    try{ window.dataLayer.push({ event: 'contato_whatsapp', item: 'Physis Place' }); }catch(e){}
+  }
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJSG86T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Marca: folha dentro de um círculo (traço simples, inspirado no selo do Physis) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="leafmark" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12 36 C 16 22, 26 13, 38 11 C 36 23, 28 33, 12 36 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12 36 L 33 16 M18 30 l1-6 M22 26 l1.5-6 M26 22.5 l2-5 M18 30 l6-.5 M22 26 l6-1 M26 22.5 l5.5-1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</symbol></svg>
+
+<header class="topbar" id="topbar">
+  <a class="brandmark" href="#top" aria-label="Physis Place">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#leafmark"/></svg>
+    <b>PHYSIS</b>
+  </a>
+  <div class="topbar-right">
+    <span class="byline">Atendimento privativo · <b>Norden Imóveis</b></span>
+    <a class="btn btn-brass" href="#contato" data-wa>Falar com especialista</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/torre.jpg">
+        <img src="img/fachada.jpg" alt="Fachada do Physis Place ao entardecer, com jardins nas varandas" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-inner wrap">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#leafmark"/></svg>
+      <h1>PHYSIS<small>PLACE</small></h1>
+      <p class="tagline">Seu refúgio urbano no coração de Florianópolis.</p>
+      <p class="sub">Onde a modernidade abraça a calma e o verde. Apenas 43 residências, com pocket park, espaços de bem-estar e a Beira-Mar Norte a poucos minutos.</p>
+      <div class="meta"><span>Centro</span><span class="dot"></span><span>Florianópolis</span><span class="dot"></span><span>Entrega fev/2028</span></div>
+      <div class="cta-row">
+        <a class="btn btn-brass" href="#contato" data-wa>Agendar apresentação</a>
+        <a class="btn btn-ghost" href="#empreendimento">Conhecer o empreendimento</a>
+      </div>
+      <p style="margin-top:1.3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)">Incorporação CBA · Atendimento privativo <span style="color:var(--brass-soft)">Norden Imóveis</span></p>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="band-light" id="empreendimento">
+    <div class="wrap manifesto">
+      <div class="stack">
+        <span class="eyebrow">O empreendimento</span>
+        <h2 class="lede">Um lugar onde o equilíbrio é mais do que um conceito.</h2>
+      </div>
+      <div class="stack measure">
+        <p>No coração vibrante de Florianópolis, onde o tempo parece correr mais rápido, ergue-se o Physis Place. Entre jardins serenos e espaços de lazer cuidadosamente projetados, os moradores encontram um refúgio pensado para restaurar a harmonia entre corpo e mente.</p>
+        <p>São apenas <b style="color:var(--fg-ink);font-weight:500">43 residências</b>, num edifício de baixa densidade que garante privacidade e exclusividade — cada uma, um santuário de luxo e conforto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- O NOME -->
+  <section class="band-leaf">
+    <div class="bg"><img src="img/folha.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <span class="eyebrow">Physis · do grego</span>
+      <p class="quote" style="margin-top:1.2rem">“Viver no Physis é desfrutar de um refúgio urbano onde cada detalhe é meticulosamente pensado para proporcionar uma experiência única de harmonia e exclusividade.”</p>
+      <p class="quote-by">Leo Maia · Arquiteto responsável</p>
+      <p class="measure" style="color:var(--muted);margin-top:2rem">Physis é uma palavra de raiz grega que representa o princípio gerador eterno — onde o novo surge, brota e nasce na diversidade. Mais que um espaço residencial, um ambiente que encoraja a renovação constante.</p>
+      <div class="pillars"><span>Equilíbrio</span><span>Bem-estar</span><span>Exclusividade</span></div>
+    </div>
+  </section>
+
+  <!-- ARQUITETURA / BIOFILIA -->
+  <section class="band-ink2">
+    <div class="wrap split">
+      <div class="split-media"><img class="zoomable" src="img/torre.jpg" alt="Torre do Physis Place com jardins suspensos ao entardecer" loading="lazy"></div>
+      <div class="stack">
+        <span class="eyebrow">Arquitetura · Leo Maia</span>
+        <h2 style="font-size:clamp(2rem,5vw,3rem)">Integração natural e elegância duradoura.</h2>
+        <p class="measure" style="color:var(--muted)">O projeto segue a filosofia da <b style="color:var(--fg);font-weight:500">biofilia</b>: nossa afinidade inata com a natureza, trazida para dentro do ambiente construído. Pedra e madeira, luz natural e ventilação cruzada criam uma atmosfera que convida à contemplação.</p>
+        <div class="points">
+          <div class="pt-row"><span class="mk">01</span><p><b>Fachada serena</b>, que transmite calma desde a entrada e se integra ao entorno urbano.</p></div>
+          <div class="pt-row"><span class="mk">02</span><p><b>Biofilia em cada detalhe</b>: materiais naturais, luz natural e ventilação cruzada.</p></div>
+          <div class="pt-row"><span class="mk">03</span><p><b>Pocket park</b> no térreo: um respiro verde, projetado como refúgio da agitação da cidade.</p></div>
+          <div class="pt-row"><span class="mk">04</span><p><b>Alumínio, concreto aparente e vidro</b>, escolhidos para envelhecer com elegância.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Concepção arquitetônica</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Baixa densidade, altura em harmonia com a cidade.</h2>
+        <p class="measure" style="color:var(--muted)">Um edifício que se destaca sem desfigurar o entorno, com dois subsolos de estacionamento e infraestrutura que preservam as áreas de convivência.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="n">43</span><span class="l">Residências</span></div>
+        <div class="stat"><span class="n">15 + 1</span><span class="l">Pavimentos + cobertura</span></div>
+        <div class="stat"><span class="n">02 · 03</span><span class="l">Suítes por residência</span></div>
+        <div class="stat"><span class="n">115–341</span><span class="l">m² privativos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO: um dia no Centro -->
+  <section class="loc-band" id="localizacao">
+    <div class="bg"><img src="img/beira-mar.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Harmonia urbana · Centro</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:20ch">O equilíbrio em até 10 minutos de você.</h2>
+        <p class="measure" style="color:var(--fg);opacity:.82">No coração do Centro, o Physis Place integra o conforto residencial à conveniência urbana: Beira-Mar Norte, gastronomia, esporte e serviços por perto — e o bem-estar dentro de casa.</p>
+        <span class="address">R. Presidente Coutinho, 182 · Centro · Florianópolis/SC</span>
+      </div>
+      <div class="day">
+        <div class="slot"><span class="h">6h</span><p>Iniciar o dia com a energia da Beira-Mar Norte.</p></div>
+        <div class="slot"><span class="h">8h</span><p>Café da manhã na Patricia Goedert Doçaria.</p></div>
+        <div class="slot"><span class="h">10h</span><p>Yoga ou um momento no espaço wellness Eiríni.</p></div>
+        <div class="slot"><span class="h">12h</span><p>Almoço no Artusi Ristorante ou no seu restaurante favorito.</p></div>
+        <div class="slot"><span class="h">15h</span><p>Beach tennis ou compras em uma das 3 redes de supermercado da região.</p></div>
+        <div class="slot"><span class="h">17h</span><p>O pôr do sol na Beira-Mar Norte.</p></div>
+        <div class="slot"><span class="h">18h</span><p>Treino na academia equipada do Dynamis.</p></div>
+        <div class="slot"><span class="h">20h</span><p>Jantar no Osli ou em um dos restaurantes renomados da região.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS MUNDOS DO PHYSIS (lazer) -->
+  <section class="band-light" id="lazer">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lazer &amp; bem-estar</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:20ch">Explore os diferentes mundos do Physis.</h2>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Eiríni <em>· wellness</em></h3>
+          <div><p>Serenidade e equilíbrio em espaços projetados para revitalizar corpo e mente.</p>
+          <p class="world-items">Sauna úmida · Sala de massagem · Espaço natureza · Áreas de descompressão</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w3"><img class="zoomable" src="img/wellness.jpg" alt="Espaço wellness Eiríni, com jardim interno e escada de pedra" loading="lazy"><figcaption>Espaço wellness</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/descompressao.jpg" alt="Área de descompressão externa com espreguiçadeiras e jardim vertical" loading="lazy"><figcaption>Área de descompressão</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/sauna.jpg" alt="Sauna úmida revestida em pedra clara" loading="lazy"><figcaption>Sauna</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/massagem.jpg" alt="Sala de massagem com iluminação indireta" loading="lazy"><figcaption>Sala de massagem</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Dynamis <em>· fitness</em></h3>
+          <div><p>Espaços para se manter ativo e saudável, exercitando corpo e mente.</p>
+          <p class="world-items">Piscina aquecida · Deck molhado · Academia</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w2"><img class="zoomable" src="img/piscina.jpg" alt="Piscina com borda elevada, cercada de vegetação" loading="lazy"><figcaption>Piscina</figcaption></figure>
+          <figure class="w4"><img class="zoomable" src="img/academia.jpg" alt="Academia com forro de madeira e vista para o jardim" loading="lazy"><figcaption>Academia</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Kýklos <em>· convívio</em></h3>
+          <div><p>Ambientes acolhedores para celebrar e criar memórias especiais.</p>
+          <p class="world-items">Salão de festas gourmet · Espaço kids · Pet place</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w4"><img class="zoomable" src="img/salao-festas.jpg" alt="Salão de festas gourmet integrado, com cozinha e mesa longa" loading="lazy"><figcaption>Salão de festas</figcaption></figure>
+          <figure class="w2"><img class="zoomable" src="img/brinquedoteca.jpg" alt="Brinquedoteca com escorregador e mesas infantis" loading="lazy"><figcaption>Brinquedoteca</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Spánios <em>· exclusividade</em></h3>
+          <div><p>Serviços que fazem da sua residência um lugar completo — e um oásis verde no centro urbano.</p>
+          <p class="world-items">Pocket park · Cafeteria · Lojas · Vaga de visitante · Sistema de vigilância</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w6"><img class="zoomable" src="img/pocket-park.jpg" alt="Pocket park com mesas, jardim vertical e árvores" loading="lazy"><figcaption>Pocket park</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Pavimento de lazer</h3>
+          <div><p>Academia, pet place, wellness, sauna, espaço kids, salão de festas e piscina com deck molhado reunidos em um só pavimento.</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w3"><img class="zoomable" src="img/lazer-3d.jpg" alt="Perspectiva 3D do pavimento de lazer do Physis Place" loading="lazy"><figcaption>Perspectiva do lazer</figcaption></figure>
+          <figure class="w3" style="background:#fff"><img class="zoomable" src="img/planta-lazer.jpg" alt="Planta do pavimento de áreas de lazer" loading="lazy" style="object-fit:contain;padding:.6rem"><figcaption style="color:var(--fg-ink);background:none">Planta · ampliar</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELYSION: privativos -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Elysion · ambientes privativos</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:20ch">Um oásis pessoal dentro de casa.</h2>
+        <p class="measure" style="color:var(--muted)">Living integrado, varandas amplas com churrasqueira e suítes que combinam atemporalidade e conforto.</p>
+      </div>
+      <div class="gal">
+        <figure class="w6"><img class="zoomable" src="img/living.jpg" alt="Living com pé-direito duplo, sala de estar e jantar integradas" loading="lazy"><figcaption>Living</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/sacadas.jpg" alt="Living integrado à varanda ampla, com cozinha e bancada" loading="lazy"><figcaption>Amplas sacadas</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/suite.jpg" alt="Suíte com painel de madeira e janela ampla" loading="lazy"><figcaption>Suíte</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANTAS -->
+  <section class="band-ink2" id="plantas">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Plantas &amp; tipologias</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Plantas pensadas para cada forma de morar.</h2>
+        <p class="measure" style="color:var(--muted)">De 115 a 341 m² privativos, com duas ou três suítes, duplex e duas coberturas. Todas com living integrado, lavabo, lavanderia, banheiro de serviço e varanda ampla com churrasqueira.</p>
+      </div>
+      <div class="types">
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span>
+            <img class="zoomable" src="img/planta-tipo2.jpg" alt="Planta do apartamento tipo 2 suítes, finais 03 e 04" loading="lazy"></figure>
+          <div class="tx"><span class="units">Finais 03 e 04 · 20 unidades</span><span class="pt">2 suítes</span><span class="pa">115 a 126 m² privativos</span><span class="pm">Living com estar, jantar e cozinha integrados, varanda ampla com churrasqueira e duas suítes amplas.</span></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span>
+            <img class="zoomable" src="img/planta-tipo3.jpg" alt="Planta do apartamento tipo 3 suítes, final 02" loading="lazy"></figure>
+          <div class="tx"><span class="units">Final 02 · 10 unidades</span><span class="pt">3 suítes</span><span class="pa">166 a 175 m² privativos</span><span class="pm">Living integrado, varanda ampla com churrasqueira e três suítes amplas.</span></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span>
+            <img class="zoomable" src="img/planta-duplex.jpg" alt="Planta do duplex final 01, piso inferior" loading="lazy"></figure>
+          <div class="tx"><span class="units">Final 01 · 5 unidades</span><span class="pt">Duplex 3 suítes</span><span class="pa">192 a 195 m² privativos</span><span class="pm">Living, varanda com churrasqueira e uma suíte no piso inferior; duas suítes no piso superior.</span></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span>
+            <img class="zoomable" src="img/planta-cob-sup.jpg" alt="Planta da cobertura 1501, piso superior com terraço" loading="lazy"></figure>
+          <div class="tx"><span class="units">1501 e 1502 · 2 unidades</span><span class="pt">Coberturas 3 suítes</span><span class="pa">314,62 e 341,51 m² privativos</span><span class="pm">Piso inferior com living e varanda com churrasqueira; piso superior com terraço aberto, espera para piscina e churrasqueira.</span></div>
+        </div>
+      </div>
+      <div class="type-more">
+        <div><b>Duplex do 12º pavimento</b><span>1201 · 2 suítes · 159,02 m² &nbsp;|&nbsp; 1202, 1203 e 1204 · 3 suítes · 181 a 206 m²</span></div>
+        <div><b>Apartamentos do 14º pavimento</b><span>1401 e 1402 · 3 suítes · 184 a 185 m²</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES E CONDIÇÕES -->
+  <section class="band-light" id="valores">
+    <div class="wrap">
+      <div class="model">
+        <div class="stack">
+          <span class="eyebrow">Valores &amp; condições</span>
+          <h2 style="font-size:clamp(2rem,5vw,2.8rem);max-width:18ch;color:var(--fg-ink)">Entrega em fevereiro de 2028, com pagamento diluído na obra.</h2>
+          <div class="model-points">
+            <div class="mp"><span class="mk">01</span><p>Condição oficial da incorporadora: <b style="color:var(--fg-ink)">15% de ato</b>, <b style="color:var(--fg-ink)">15% em 14 parcelas mensais</b> e <b style="color:var(--fg-ink)">15% em 2 semestrais</b>.</p></div>
+            <div class="mp"><span class="mk">02</span><p><b style="color:var(--fg-ink)">55% na entrega das chaves</b>, por financiamento ou com recursos próprios.</p></div>
+            <div class="mp"><span class="mk">03</span><p>Saldo devedor corrigido mensalmente pelo <b style="color:var(--fg-ink)">INCC</b>.</p></div>
+          </div>
+        </div>
+        <div class="price-card">
+          <span class="k">Residências a partir de</span>
+          <div class="v">R$ 2,645 milhões</div>
+          <div class="v2">Unidades de 116 a 341 m²</div>
+          <p class="f">Tabela de novembro/2026, sujeita a alteração sem aviso prévio. Disponibilidade por unidade sob consulta.</p>
+          <a class="btn btn-brass" href="#contato" data-wa style="margin-top:1.3rem">Receber a tabela completa</a>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="fh">Como se compõe o pagamento</div>
+        <div class="flow-steps">
+          <div class="fstep"><span class="fn">15%</span><span class="fl">ato</span></div>
+          <div class="fstep"><span class="fn">15%</span><span class="fl">14 parcelas mensais</span></div>
+          <div class="fstep"><span class="fn">15%</span><span class="fl">2 parcelas semestrais</span></div>
+          <div class="fstep"><span class="fn">55%</span><span class="fl">entrega das chaves</span></div>
+        </div>
+        <p class="fnote">Percentuais calculados a partir da tabela oficial de novembro/2026 da CBA. A parcela de entrega de chaves pode ser obtida por financiamento na entrega da obra ou quitada com recursos próprios. Valores por unidade, disponibilidade e simulações são apresentados por um especialista da Norden.</p>
+      </div>
+
+      <div style="margin-top:clamp(2.6rem,6vw,3.6rem)">
+        <span class="eyebrow">Ficha técnica</span>
+        <dl class="spec">
+          <div><dt>Localização</dt><dd>R. Presidente Coutinho, 182 · Centro</dd></div>
+          <div><dt>Incorporação</dt><dd>CBA Empreendimentos</dd></div>
+          <div><dt>Arquitetura</dt><dd>Leo Maia Arquitetura</dd></div>
+          <div><dt>Paisagismo</dt><dd>JA8 Arquitetura Viva</dd></div>
+          <div><dt>Unidades</dt><dd>43 residências</dd></div>
+          <div><dt>Pavimentos</dt><dd>15 + cobertura · 2 subsolos</dd></div>
+          <div><dt>Térreo</dt><dd>Pocket park + lojas</dd></div>
+          <div><dt>Entrega prevista</dt><dd>Fevereiro de 2028</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contato">
+    <div class="cta-bg"><img src="img/arvore.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <span class="eyebrow">Atendimento privativo Norden</span>
+      <h2 style="margin-top:.8rem">Agende uma apresentação privativa do Physis Place.</h2>
+      <p style="color:var(--fg);opacity:.85;max-width:48ch;margin-inline:auto;margin-top:1rem">Conheça as plantas, as unidades disponíveis e a tabela com um especialista da Norden Imóveis. Um atendimento dedicado, consultivo e reservado, no seu tempo.</p>
+      <a class="phone" id="phoneText" href="#" data-wa>WhatsApp (48) 0 0000-0000</a>
+      <div class="cta-row">
+        <a class="btn btn-brass" href="#" data-wa>Falar agora no WhatsApp</a>
+        <a class="btn btn-ghost" href="#" data-wa>Receber a tabela e as plantas</a>
+      </div>
+      <div class="social" aria-label="Redes da Norden Imóveis" style="justify-content:center;margin-top:1.4rem">
+        <a href="https://instagram.com/nordenimoveis" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/101831059524746" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3 0-1.35-.1-2.5-.1-2.45 0-4.1 1.5-4.1 4.2v2.3H8.0V14h2.3v8z"/></svg></a>
+        <a href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7-1.8c1.8 1 3.9 1.5 6 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.2-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.3 10.2 4.8 16 4.8s10.5 4.5 10.5 10.1S21.8 24.6 16 24.6zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5z"/></svg></a>
+        <a href="https://nordenimoveis.com.br" target="_blank" rel="noopener" aria-label="Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg></a>
+      </div>
+      <p class="note">Atendimento privativo Norden Imóveis · @nordenimoveis · Imagens meramente ilustrativas.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack" style="gap:1rem">
+        <span class="brandmark"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:30px;color:var(--brass)"><use href="#leafmark"/></svg><b>PHYSIS</b></span>
+        <p style="max-width:34ch">Physis Place · 43 residências no Centro de Florianópolis. Incorporação CBA Empreendimentos · Arquitetura Leo Maia · Paisagismo JA8 Arquitetura Viva.</p>
+      </div>
+      <div>
+        <h4>Empreendimento</h4>
+        <p>Physis Place<br>R. Presidente Coutinho, 182<br>Centro — Florianópolis/SC</p>
+      </div>
+      <div class="norden-foot">
+        <h4>Atendimento privativo</h4>
+        <p class="handle" style="font-family:var(--f-display);font-size:1.3rem;color:var(--fg)">Norden Imóveis</p>
+        <p>Consultoria exclusiva em imóveis de alto padrão em Florianópolis e região.</p>
+        <p><a href="https://nordenimoveis.com.br" target="_blank" rel="noopener">nordenimoveis.com.br</a><br>
+           <a href="https://instagram.com/nordenimoveis" target="_blank" rel="noopener">@nordenimoveis</a><br>
+           <span style="user-select:all">imoveisnorden@gmail.com</span></p>
+      </div>
+    </div>
+    <p class="disclaimer">Imagens meramente ilustrativas e sujeitas a alterações. Valores da tabela de novembro/2026 da incorporadora, sujeitos a alteração sem aviso prévio; saldo devedor corrigido mensalmente pelo INCC; parcela de entrega de chaves a ser obtida na entrega da obra ou quitada com recursos próprios. Entrega prevista para fevereiro de 2028. Incorporação: CBA Empreendimentos — Protocolo de Registro de Incorporação nº 144.028, 1º Cartório de Registro de Imóveis da Comarca da Capital.</p>
+  </div>
+</footer>
+
+<!-- Botão flutuante WhatsApp (acompanha a rolagem) -->
+<a class="wa-float" href="#" data-wa aria-label="Falar no WhatsApp com a Norden">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7-1.8c1.8 1 3.9 1.5 6 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.2-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.3 10.2 4.8 16 4.8s10.5 4.5 10.5 10.1S21.8 24.6 16 24.6zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5z"/></svg>
+  <span class="wa-label">Fale no WhatsApp</span>
+</a>
+
+<!-- Lightbox para ampliar imagens (renders e plantas) -->
+<div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagem ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Fechar">&times;</button>
+  <img id="lbImg" src="" alt="">
+  <span class="lb-hint">Toque na imagem para ampliar · ESC para fechar</span>
+</div>
+
+<script>
+  // Número de WhatsApp oficial da Norden (landings).
+  var WHATS = "5548988408680";
+  var MSG = encodeURIComponent("Olá! Tenho interesse no Physis Place (Centro) e gostaria de receber a apresentação e a tabela.");
+  var waHref = "https://wa.me/" + WHATS + "?text=" + MSG;
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = waHref; a.target = "_blank"; a.rel = "noopener"; a.addEventListener('click', trackWhats); });
+  try{
+    var d = WHATS.replace(/^55/,'');
+    var tel = "(" + d.slice(0,2) + ") " + d.slice(2,3) + " " + d.slice(3,7) + "-" + d.slice(7);
+    var pt = document.getElementById('phoneText'); if(pt) pt.textContent = "WhatsApp " + tel;
+  }catch(e){}
+
+  // topbar sólida ao rolar
+  var tb = document.getElementById('topbar');
+  var onScroll = function(){ tb.classList.toggle('solid', window.scrollY > 40); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Lightbox: clique na imagem abre ampliada; clique de novo vê em tamanho real.
+  (function(){
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var closeBtn = document.getElementById('lbClose');
+    function open(src, alt){
+      lbImg.src = src; lbImg.alt = alt || ''; lbImg.classList.remove('zoom');
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow = ''; lbImg.src = '';
+    }
+    document.querySelectorAll('.zoomable').forEach(function(img){
+      img.addEventListener('click', function(){ open(img.currentSrc || img.src, img.alt); });
+    });
+    lbImg.addEventListener('click', function(e){ e.stopPropagation(); lbImg.classList.toggle('zoom'); lb.scrollTo(0,0); });
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  })();
+</script>
+</body>
+</html>
