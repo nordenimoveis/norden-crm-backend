@@ -178,6 +178,8 @@ export const leads = pgTable(
     aiSummary: text('ai_summary'),
     aiSuggestedTemperature: leadTemperature('ai_suggested_temperature'),
     aiUpdatedAt: timestamp('ai_updated_at', { withTimezone: true }),
+    /** Última vez que a rotina de retomada gerou um rascunho para este lead (dedup semanal). */
+    reengageDraftAt: timestamp('reengage_draft_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

@@ -30,6 +30,7 @@ export type EventType =
   | 'campaign.simulated'
   | 'note.created'
   | 'ai.suggestion'
+  | 'reengage.queued'
   | 'chatwoot.error';
 
 export async function logEvent(

@@ -11,6 +11,7 @@ import { assignOrphanResponders } from '../services/incoming.js';
 import { ingestLead } from '../services/leads.js';
 import { runMetaPoll } from '../services/meta-poll.js';
 import { dedupAllByPhone } from '../services/dedup.js';
+import { runReengageBatch } from '../services/reengage-batch.js';
 
 const IngestBody = z.object({
   name: z.string().default(''),
@@ -50,6 +51,16 @@ export default async function internalRoutes(app: FastifyInstance) {
   app.post('/internal/leads/assign-responders', async (req) => assignOrphanResponders(req.log));
 
   app.post('/internal/campaigns/run', async () => runDueCampaigns());
+
+  /**
+   * Rotina semanal de retomada: gera rascunhos de retomada (IA) para os leads
+   * que não responderam a régua e os que esfriaram em atendimento. ?limit=N
+   * ajusta o teto do lote.
+   */
+  app.post<{ Querystring: { limit?: string } }>('/internal/retomada/run', async (req) => {
+    const limit = req.query.limit ? Number(req.query.limit) : undefined;
+    return runReengageBatch(new Date(), req.log.info.bind(req.log), Number.isFinite(limit) ? limit : undefined);
+  });
 
   /** Coletor de leads do Meta. ?minutes=N amplia a janela (recuperação de leads antigos). */
   app.post<{ Querystring: { minutes?: string } }>('/internal/meta/poll', async (req) => {

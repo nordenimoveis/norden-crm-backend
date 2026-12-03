@@ -132,6 +132,7 @@ corpo (formato documentado do Chatwoot). A URL precisa ser acessível sem login.
 | `POST /internal/cadence/run` | idem | n8n (a cada 5 min) |
 | `POST /internal/leads/assign-responders` | idem | Backfill: atribui pela roleta os leads que já responderam mas estão sem corretor. `{ total, assigned, skipped }` |
 | `POST /internal/ai/result` | idem | n8n (Claude) |
+| `POST /internal/retomada/run` | idem | n8n (semanal): gera rascunhos de retomada (IA) para leads frios/esfriados. `?limit=N`. `{ group1, group2, queued, skipped }` |
 | `POST /internal/imobzi/import` | idem | Importa Contatos do Imobzi (Base Antiga). `{ max?, dryRun? }` |
 | `POST /internal/imobzi/sync-owners` | idem | Sincroniza o corretor responsável dos negócios do Imobzi. `{ max?, dryRun? }` |
 

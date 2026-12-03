@@ -29,7 +29,14 @@ export function scheduleAiAnalysis(leadId: string, log: (msg: string) => void = 
   );
 }
 
-async function forwardToAi(leadId: string) {
+/**
+ * Modo da análise: 'resposta' = o cliente escreveu e o corretor vai responder
+ * (fluxo normal); 'retomada' = a conversa esfriou e queremos um rascunho para
+ * reabrir o contato (rotina semanal). O n8n usa o campo para ajustar o prompt.
+ */
+export type AiMode = 'resposta' | 'retomada';
+
+export async function forwardToAi(leadId: string, mode: AiMode = 'resposta') {
   const url = env().N8N_AI_WEBHOOK_URL;
   if (!url) return;
   const [lead] = await db.select().from(leads).where(eq(leads.id, leadId));
@@ -50,6 +57,7 @@ async function forwardToAi(leadId: string) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      mode,
       leadId: lead.id,
       lead: { name: lead.name, interest: lead.interest, campaign: lead.campaign, source: lead.source, stage: lead.stage, temperature: lead.temperature },
       broker: { name: broker?.name ?? 'Equipe Norden' },
