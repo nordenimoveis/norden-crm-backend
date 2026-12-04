@@ -9,7 +9,7 @@ Google Ads, WhatsApp, Instagram e integração numa seção do site da Norden.
 > outra conversa. Ao criar algo novo, copie uma landing existente e troque o
 > conteúdo; não comece do zero.
 
-Landings atuais: `wave`, `sky`, `aura`.
+Landings atuais: `wave`, `sky`, `aura`, `physis`, `nexo`.
 
 ---
 
