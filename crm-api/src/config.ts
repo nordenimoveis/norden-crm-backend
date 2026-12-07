@@ -115,6 +115,12 @@ const EnvSchema = z.object({
    * Se vazio, usa o META_GRAPH_TOKEN.
    */
   META_WABA_TOKEN: z.string().default(''),
+  /**
+   * ID do app da Meta — necessário só para CRIAR templates com cabeçalho de
+   * imagem pela API (upload da imagem de exemplo). Vazio = criação de modelos
+   * coringa pela API desligada (crie no painel da Meta).
+   */
+  META_APP_ID: z.string().default(''),
 
   /**
    * Web Push (notificação no celular/desktop mesmo com o CRM fechado).

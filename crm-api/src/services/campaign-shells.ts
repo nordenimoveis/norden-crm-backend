@@ -27,6 +27,15 @@ export interface CampaignShell {
 export const SHELL_BODY =
   'Olá, {{lead_first_name}}! {{mensagem}}\n\nNorden Imóveis · Jurerê Internacional e região';
 
+/** Mesmo corpo na numeração da Meta ({{1}} nome, {{2}} mensagem) — para criar na Graph API. */
+export const SHELL_BODY_META = 'Olá, {{1}}! {{2}}\n\nNorden Imóveis · Jurerê Internacional e região';
+
+/** Amostras exigidas pela Meta na aprovação ({{1}} e {{2}}). */
+export const SHELL_SAMPLE = {
+  name: 'Mariana',
+  message: 'Acaba de ser lançado o SKY, na Agronômica — alto padrão com vista para a baía. Posso te enviar o material completo?',
+};
+
 export const CAMPAIGN_SHELLS: CampaignShell[] = [
   { name: 'norden_campanha', label: 'Sem botão', buttons: [] },
   { name: 'norden_campanha_cta', label: 'Botão: Tenho interesse', buttons: ['Tenho interesse'] },
@@ -59,4 +68,15 @@ export function buildShellCampaign(message: string): { paramSources: string[]; p
     paramSources: ['{{lead_first_name}}', msg],
     preview: SHELL_BODY.replace('{{mensagem}}', msg),
   };
+}
+
+/** Definições dos modelos para criação na Graph API da Meta (corpo + botões). */
+export function campaignShellMetaDefs(): { name: string; language: string; category: string; body: string; buttons: string[] }[] {
+  return CAMPAIGN_SHELLS.map((s) => ({
+    name: s.name,
+    language: 'pt_BR',
+    category: 'MARKETING',
+    body: SHELL_BODY_META,
+    buttons: s.buttons,
+  }));
 }

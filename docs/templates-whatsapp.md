@@ -168,10 +168,24 @@ em `crm-api/src/services/campaign-shells.ts`.
 
 Variáveis: `{{1}}` = primeiro nome do cliente, `{{2}}` = a mensagem da campanha.
 
-### Como criar na Meta (WhatsApp Manager → Modelos de mensagem)
+### Opção A — criar pela API (automático)
 
-Como têm **cabeçalho de imagem**, crie-os **no painel da Meta** (lá o upload da
-imagem de exemplo e os botões são simples) — não pela API. Para os três:
+Com `META_APP_ID` definido no `.env`, dá para criar os três de uma vez pela Graph
+API (o script sobe a imagem de exemplo e cria os modelos com os botões):
+
+```bash
+docker compose exec crm-api node dist/scripts/criar-campanha-shells.js
+docker compose exec crm-api node dist/scripts/checar-campanha-shells.js   # status
+```
+
+A imagem de exemplo é só para a Meta aprovar (a real vai por campanha); troque com
+`SAMPLE_IMAGE_URL=... docker compose exec ...` se quiser outra. `META_APP_ID` é o ID
+do app da Meta (developers.facebook.com → seu app → Configurações → ID do aplicativo).
+
+### Opção B — criar no painel da Meta (WhatsApp Manager → Modelos de mensagem)
+
+Sem `META_APP_ID`, crie-os no painel (lá o upload da imagem de exemplo e os botões
+são simples). Para os três:
 
 - **Categoria:** Marketing · **Idioma:** Português (BR) `pt_BR`
 - **Cabeçalho:** Imagem (suba uma imagem de exemplo qualquer — a imagem real é
