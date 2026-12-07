@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import * as svc from '../services/campaigns.js';
+import { isCampaignShell } from '../services/campaign-shells.js';
 
 const AudienceSchema = z.object({
   stages: z.array(z.string()).optional(),
@@ -18,18 +19,24 @@ export default async function campaignRoutes(app: FastifyInstance) {
 
   /* ----- Catálogo de templates ----- */
   app.get('/campaign-templates', async () => {
-    return (await svc.listTemplates()).map((t) => ({
-      id: t.id,
-      name: t.name,
-      language: t.language,
-      category: t.category,
-      preview: t.preview,
-      paramSources: t.paramSources,
-      headerFormat: t.headerFormat,
-      headerMediaUrl: t.headerMediaUrl,
-      active: t.active,
-    }));
+    // Os "modelos coringa" (campanha personalizada) não aparecem aqui — têm fluxo próprio.
+    return (await svc.listTemplates())
+      .filter((t) => !isCampaignShell(t.name))
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        language: t.language,
+        category: t.category,
+        preview: t.preview,
+        paramSources: t.paramSources,
+        headerFormat: t.headerFormat,
+        headerMediaUrl: t.headerMediaUrl,
+        active: t.active,
+      }));
   });
+
+  /** Modelos coringa de campanha personalizada (mensagem + imagem + botões). */
+  app.get('/campaigns/shells', async () => svc.listCampaignShells());
 
   /** Sincroniza o catálogo com os templates aprovados na Meta (WABA). */
   app.post('/campaign-templates/sync', async () => {
@@ -88,7 +95,14 @@ export default async function campaignRoutes(app: FastifyInstance) {
 
   app.post('/campaigns', async (req, reply) => {
     const b = z
-      .object({ name: z.string().min(1).max(120), templateId: z.string().uuid(), filters: AudienceSchema })
+      .object({
+        name: z.string().min(1).max(120),
+        templateId: z.string().uuid(),
+        filters: AudienceSchema,
+        /** Modelo coringa: mensagem personalizada ({{2}}) e imagem do cabeçalho. */
+        message: z.string().min(1).max(600).optional(),
+        imageUrl: z.string().url().max(2000).optional(),
+      })
       .parse(req.body);
     return reply.code(201).send(await svc.createCampaign(b, req.user.id));
   });

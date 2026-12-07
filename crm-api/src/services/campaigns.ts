@@ -15,6 +15,7 @@ import { badRequest, notFound, HttpError } from '../lib/errors.js';
 import { fetchApprovedTemplates } from '../lib/meta-templates.js';
 import { buildContext, renderTemplate } from '../lib/template.js';
 import { businessWindow } from './cadence.js';
+import { CAMPAIGN_SHELLS, buildShellCampaign, isCampaignShell } from './campaign-shells.js';
 import { chatwoot } from './chatwoot.js';
 import { brokerToken, ensureConversation, loadBroker } from './conversation.js';
 import { logEvent } from './timeline.js';
@@ -25,6 +26,32 @@ const STUCK_AFTER_MS = 15 * 60 * 1000;
 
 export function listTemplates(): Promise<WhatsappTemplate[]> {
   return db.select().from(whatsappTemplates).orderBy(asc(whatsappTemplates.name));
+}
+
+/**
+ * Lista os "modelos coringa" de campanha (mensagem personalizável + imagem +
+ * botões) com a disponibilidade: só ficam utilizáveis depois de aprovados na Meta
+ * e sincronizados (aparecem em whatsappTemplates, ativos).
+ */
+export async function listCampaignShells(): Promise<
+  { name: string; label: string; buttons: string[]; templateId: string | null; available: boolean }[]
+> {
+  const names = CAMPAIGN_SHELLS.map((s) => s.name);
+  const rows = await db
+    .select({ id: whatsappTemplates.id, name: whatsappTemplates.name, active: whatsappTemplates.active })
+    .from(whatsappTemplates)
+    .where(inArray(whatsappTemplates.name, names));
+  const byName = new Map(rows.map((r) => [r.name, r]));
+  return CAMPAIGN_SHELLS.map((s) => {
+    const row = byName.get(s.name);
+    return {
+      name: s.name,
+      label: s.label,
+      buttons: s.buttons,
+      templateId: row?.id ?? null,
+      available: Boolean(row?.active),
+    };
+  });
 }
 
 export async function assertTemplate(id: string): Promise<WhatsappTemplate> {
@@ -253,16 +280,32 @@ export async function listCampaignRecipients(id: string): Promise<CampaignRecipi
 
 /** Cria a campanha como RASCUNHO, CONGELANDO o público no momento. */
 export async function createCampaign(
-  input: { name: string; templateId: string; filters: AudienceFilters },
+  input: { name: string; templateId: string; filters: AudienceFilters; message?: string; imageUrl?: string },
   userId: string,
 ) {
   const name = input.name.trim();
   if (!name) throw badRequest('Informe o nome da campanha');
   const template = await assertTemplate(input.templateId);
 
-  // Template com cabeçalho de mídia exige a URL configurada antes do disparo —
-  // a Meta recusa o envio sem o componente de cabeçalho preenchido.
-  if (template.headerFormat && !template.headerMediaUrl) {
+  // Valores que vão para a campanha — por padrão, os do template fixo.
+  let templatePreview = template.preview;
+  let paramSources = template.paramSources;
+  let headerFormat = template.headerFormat;
+  let headerMediaUrl = template.headerMediaUrl;
+
+  if (isCampaignShell(template.name)) {
+    // Modelo coringa: a mensagem ({{2}}) e a imagem são por campanha.
+    const message = (input.message ?? '').trim();
+    if (!message) throw badRequest('Escreva a mensagem da campanha.');
+    const image = (input.imageUrl ?? '').trim();
+    if (!image) throw badRequest('Defina a imagem da campanha.');
+    const built = buildShellCampaign(message);
+    paramSources = built.paramSources;
+    templatePreview = built.preview;
+    headerFormat = template.headerFormat ?? 'IMAGE';
+    headerMediaUrl = image;
+  } else if (template.headerFormat && !template.headerMediaUrl) {
+    // Template fixo com cabeçalho de mídia exige a URL configurada antes do disparo.
     throw badRequest(
       `O template "${template.name}" tem cabeçalho de ${template.headerFormat.toLowerCase()} e ainda não tem uma imagem/URL configurada. Defina a mídia do cabeçalho antes de criar a campanha.`,
     );
@@ -280,10 +323,10 @@ export async function createCampaign(
       .values({
         name,
         templateName: template.name,
-        templatePreview: template.preview,
-        paramSources: template.paramSources,
-        headerFormat: template.headerFormat,
-        headerMediaUrl: template.headerMediaUrl,
+        templatePreview,
+        paramSources,
+        headerFormat,
+        headerMediaUrl,
         filters: input.filters as Record<string, unknown>,
         total: audience.length,
         createdBy: userId,

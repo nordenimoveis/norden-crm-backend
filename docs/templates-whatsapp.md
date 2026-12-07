@@ -157,3 +157,41 @@ O texto que aparece no histórico do CRM fica em `crm-api/src/services/cadence.t
 ## Custo
 
 Cada template de marketing custa cerca de R$ 0,32 (tabela da Meta em reais). Com 30 a 40 leads por mês, o pior cenário (ninguém responde e todos recebem os 5 passos) fica entre R$ 48 e R$ 64 por mês. As ligações não têm custo de template.
+
+## Modelos coringa de campanha (mensagem personalizável + imagem + botões)
+
+Para o gestor **escrever a mensagem e escolher a imagem por campanha** (sem esperar
+a Meta a cada disparo), aprovamos **uma vez** 3 modelos com o mesmo corpo, variando
+só os botões. No CRM, a campanha personalizada usa esses modelos: o gestor digita a
+mensagem (`{{2}}`), escolhe a imagem e os botões, vê o preview e dispara. Definições
+em `crm-api/src/services/campaign-shells.ts`.
+
+Variáveis: `{{1}}` = primeiro nome do cliente, `{{2}}` = a mensagem da campanha.
+
+### Como criar na Meta (WhatsApp Manager → Modelos de mensagem)
+
+Como têm **cabeçalho de imagem**, crie-os **no painel da Meta** (lá o upload da
+imagem de exemplo e os botões são simples) — não pela API. Para os três:
+
+- **Categoria:** Marketing · **Idioma:** Português (BR) `pt_BR`
+- **Cabeçalho:** Imagem (suba uma imagem de exemplo qualquer — a imagem real é
+  enviada por campanha pelo CRM)
+- **Corpo (idêntico nos três):**
+  ```
+  Olá, {{1}}! {{2}}
+
+  Norden Imóveis · Jurerê Internacional e região
+  ```
+- **Amostras:** `{{1}}` = Mariana · `{{2}}` = `Acaba de ser lançado o SKY, na Agronômica — alto padrão com vista para a baía. Posso te enviar o material completo?`
+- **Botões (resposta rápida):**
+
+| Nome do modelo | Botões |
+|---|---|
+| `norden_campanha` | nenhum |
+| `norden_campanha_cta` | `Tenho interesse` |
+| `norden_campanha_cta3` | `Tenho interesse` · `Quero visitar` · `Falar com corretor` |
+
+Depois de **aprovados**, no CRM: **Configurações → Campanhas → "Sincronizar com a
+Meta"**. Os modelos passam a aparecer no compositor (aba "Mensagem personalizada").
+Quando o cliente toca num botão, vira resposta no WhatsApp e o CRM abre o atendimento
+(roleta + "Aguardando Resposta") — o texto do botão fica no histórico.
