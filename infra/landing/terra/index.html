@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terrá Jurerê · Conceito wellness</title>
+<meta name="description" content="Terrá Jurerê — um novo jeito de viver em Jurerê, Florianópolis. Arquitetura wellness da AF Arquitetura, apartamentos de 1 a 3 dormitórios, gardens e lojas. Atendimento privativo Norden Imóveis.">
+<meta property="og:title" content="Terrá Jurerê · Jurerê, Florianópolis">
+<meta property="og:description" content="Conceito wellness em Jurerê: piscina climatizada, Oásis Spa, sauna, terraço wellness e plantas de 1 a 3 dormitórios.">
+<meta property="og:image" content="img/fachada-noite.jpg">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NJSG86T');</script>
+<!-- End Google Tag Manager -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+
+  /* Visual de marca único (não reage a tema claro/escuro) — real estate de alto padrão.
+     Bandas escuras cinematográficas alternadas com bandas claras "areia". */
+  :root{
+    --ink:#121418;          /* carvão azulado (fundo marca — céu/noite) */
+    --ink-2:#181B20;        /* bloco escuro alterno */
+    --sand:#F2EFE9;         /* claro (banda clara) */
+    --sand-2:#E7E2D8;
+    --fg:#EFF1F4;           /* texto sobre escuro */
+    --fg-ink:#23262B;       /* texto sobre claro */
+    --muted:#99A0AB;        /* texto secundário frio */
+    --muted-ink:#636873;
+    --brass:#C4A569;        /* latão/dourado (acento, do entardecer) */
+    --brass-soft:#D8C39A;
+    --line:rgba(196,165,105,.28);
+    --line-ink:rgba(35,38,43,.14);
+    color-scheme: dark;
+    --maxw:1180px;
+    --gutter:clamp(1rem,5vw,3.5rem);
+    --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ink);color:var(--fg);font-family:var(--f-body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+  p{margin:0}
+  a{color:inherit}
+  .eyebrow{font-family:var(--f-body);font-weight:500;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* ---- Top bar ---- */
+  .topbar{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.9rem var(--gutter);padding-top:calc(.9rem + env(safe-area-inset-top,0px));
+    background:linear-gradient(to bottom,rgba(8,10,14,.72),rgba(8,10,14,0));transition:background .3s}
+  .topbar.solid{background:rgba(18,20,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brandmark{display:flex;align-items:center;gap:.6rem;line-height:1}
+  .brandmark svg{width:30px;height:auto;color:var(--brass)}
+  .brandmark b{font-family:var(--f-display);font-weight:500;font-size:1.3rem;letter-spacing:.46em;padding-left:.46em}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-body);font-weight:500;font-size:.82rem;
+    letter-spacing:.06em;text-decoration:none;padding:.7rem 1.25rem;border-radius:2px;transition:all .25s;cursor:pointer;border:1px solid transparent}
+  .btn-brass{background:var(--brass);color:#17140c}
+  .btn-brass:hover{background:var(--brass-soft)}
+  .btn-ghost{border-color:var(--line);color:var(--fg)}
+  .btn-ghost:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .topbar .btn{padding:.6rem 1.05rem}
+  @media(max-width:620px){.topbar .btn-label-long{display:none}}
+
+  /* ---- Hero ---- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-img{position:absolute;inset:0}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-img::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(10,12,16,.88) 2%,rgba(10,12,16,.26) 44%,rgba(10,12,16,.42) 100%)}
+  .hero-inner{position:relative;z-index:2;padding-block:clamp(2.5rem,7vh,6rem);width:100%}
+  .hero .mark{color:var(--brass);width:clamp(46px,8vw,70px);height:auto;margin-bottom:1.2rem}
+  .hero h1{font-size:clamp(3.6rem,14vw,9rem);font-weight:300;letter-spacing:.18em;line-height:.9;padding-left:.18em}
+  .hero .tagline{font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(1.3rem,3.6vw,2.1rem);color:var(--brass-soft);margin-top:.9rem}
+  .hero .sub{max-width:38ch;color:var(--fg);opacity:.9;margin-top:1.1rem;font-size:clamp(.98rem,2.4vw,1.1rem)}
+  .hero .meta{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--brass)}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+
+  /* ---- Section rhythm ---- */
+  section{padding-block:clamp(3.5rem,9vw,7rem)}
+  .band-light{background:var(--sand);color:var(--fg-ink)}
+  .band-light .eyebrow{color:#9a7b33}
+  .band-ink2{background:var(--ink-2)}
+  .lede{font-family:var(--f-display);font-weight:300;font-size:clamp(1.6rem,4.5vw,2.9rem);line-height:1.22;max-width:20ch}
+  .measure{max-width:60ch}
+  .stack{display:flex;flex-direction:column;gap:1.1rem}
+  .section-head{display:flex;flex-direction:column;gap:.9rem;margin-bottom:2.4rem}
+
+  /* manifesto */
+  .manifesto{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start}
+  @media(min-width:800px){.manifesto{grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:center}}
+
+  /* tags */
+  .tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .tag{border:1px solid var(--line-ink);color:var(--muted-ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:.5rem .95rem;border-radius:2px}
+  .band-ink2 .tag,.tag.on-dark{border-color:var(--line);color:var(--muted)}
+
+  /* split (arquitetura / edifício) */
+  .split{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:center}
+  @media(min-width:860px){.split{grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,4.5rem)}
+    .split.rev .split-media{order:2}}
+  .split-media{border-radius:3px;overflow:hidden;background:#000}
+  .split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  @media(min-width:860px){.split-media img{aspect-ratio:5/6;max-height:660px}}
+
+  /* números do edifício */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:2.2rem}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--ink);padding:1.6rem 1.2rem;text-align:center;display:flex;flex-direction:column;gap:.35rem}
+  .band-ink2 .stat{background:var(--ink-2)}
+  .stat .n{font-family:var(--f-display);font-size:clamp(2rem,5.5vw,3rem);font-weight:300;color:var(--brass-soft);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* lazer (planta + lista) */
+  .amen{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,5vw,3.5rem);align-items:center}
+  @media(min-width:860px){.amen{grid-template-columns:.9fr 1.1fr}}
+  .amen-fig{margin:0;background:#fff;border:1px solid var(--line-ink);border-radius:3px;padding:clamp(1rem,3vw,1.6rem)}
+  .amen-fig img{width:100%;height:auto;object-fit:contain}
+  .amen-list{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}
+  @media(max-width:460px){.amen-list{grid-template-columns:1fr}}
+  .amen-list div{display:flex;align-items:baseline;gap:.6rem;font-size:1rem;color:var(--fg-ink)}
+  .band-ink2 .amen-list div{color:var(--fg)}
+  .amen-list .mk{color:var(--brass);font-family:var(--f-display);font-size:1.1rem;line-height:1}
+  .amen-sub{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b33;margin:1.6rem 0 .4rem;grid-column:1/-1}
+  .band-ink2 .amen-sub{color:var(--brass)}
+
+  /* tipologias */
+  .plan-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:2.2rem}
+  @media(min-width:680px){.plan-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.plan-grid{grid-template-columns:repeat(4,1fr)}}
+  .plan{border:1px solid var(--line);border-radius:3px;padding:1.5rem 1.4rem 1.6rem;background:var(--ink-2);display:flex;flex-direction:column;gap:.5rem}
+  .plan .pt{font-family:var(--f-display);font-size:1.5rem;color:var(--fg)}
+  .plan .pa{color:var(--brass-soft);font-size:.92rem;font-weight:400}
+  .plan .pm{color:var(--muted);font-size:.86rem;line-height:1.6;margin-top:.2rem}
+  .type-row{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2rem;color:var(--muted);font-size:.9rem}
+  .type-row b{color:var(--fg);font-weight:500}
+
+  /* cobertura destaque */
+  .feature{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,5vw,3rem);align-items:center;margin-top:clamp(2.4rem,6vw,3.6rem)}
+  @media(min-width:860px){.feature{grid-template-columns:1fr 1fr}}
+  .feature-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(1rem,3vw,1.6rem)}
+  .feature-fig img{width:100%;height:auto;max-height:560px;object-fit:contain}
+
+  /* modelo cotas */
+  .model{display:grid;grid-template-columns:1fr;gap:1.4rem}
+  @media(min-width:820px){.model{grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,4rem);align-items:center}}
+  .model-points{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.4rem}
+  .mp{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+  .mp .mk{font-family:var(--f-display);color:var(--brass);font-size:1.4rem;line-height:1.2;min-width:1.4rem}
+  .price-card{border:1px solid var(--line);border-radius:3px;padding:clamp(1.6rem,4vw,2.4rem);background:var(--ink-2);text-align:center}
+  .price-card .k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .price-card .v{font-family:var(--f-display);font-size:clamp(2rem,6.5vw,3rem);color:var(--brass-soft);line-height:1.05;margin:.4rem 0 .2rem}
+  .price-card .v2{font-family:var(--f-display);font-size:1.25rem;color:var(--fg);margin-top:.6rem}
+  .price-card .f{color:var(--muted);font-size:.82rem;max-width:36ch;margin-inline:auto;margin-top:.5rem}
+
+  /* composição do fluxo */
+  .flow{margin-top:clamp(2rem,5vw,3rem);border-top:1px solid var(--line-ink);padding-top:clamp(1.6rem,4vw,2.4rem)}
+  .flow .fh{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b33;margin-bottom:1.3rem}
+  .flow-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);border-radius:3px;overflow:hidden}
+  @media(min-width:760px){.flow-steps{grid-template-columns:repeat(4,1fr)}}
+  .fstep{background:var(--sand);padding:clamp(1.2rem,3vw,1.6rem) 1.1rem;display:flex;flex-direction:column;gap:.3rem}
+  .fstep .fn{font-family:var(--f-display);font-size:clamp(1.8rem,5vw,2.4rem);color:var(--fg-ink);line-height:1;font-variant-numeric:tabular-nums}
+  .fstep .fl{font-size:.82rem;color:var(--muted-ink);letter-spacing:.03em}
+  .flow .fnote{color:var(--muted-ink);font-size:.82rem;margin-top:1.1rem;max-width:74ch;line-height:1.7}
+
+  /* CTA final */
+  .cta{position:relative;overflow:hidden;text-align:center}
+  .cta-bg{position:absolute;inset:0;z-index:0}
+  .cta-bg img{width:100%;height:100%;object-fit:cover}
+  .cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,16,.82),rgba(10,12,16,.9))}
+  .cta .wrap{position:relative;z-index:2}
+  .cta h2{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:300}
+  .cta .phone{display:inline-block;margin-top:.4rem;font-family:var(--f-display);font-size:clamp(1.4rem,4vw,2rem);color:var(--brass-soft);letter-spacing:.04em}
+  .cta .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
+  .cta .note{color:var(--muted);font-size:.82rem;margin-top:1.3rem}
+
+  /* footer */
+  footer{background:#0D0F12;color:var(--muted);padding-block:clamp(2.5rem,6vw,4rem);font-size:.86rem}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr}}
+  footer .brandmark b{color:var(--fg)}
+  footer h4{font-family:var(--f-body);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:0 0 .7rem}
+  footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--brass-soft)}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.08);margin-top:2.2rem;padding-top:1.4rem;font-size:.74rem;line-height:1.7;color:#636873}
+
+  /* Norden */
+  .byline{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .byline b{color:var(--brass-soft);font-weight:500}
+  @media(max-width:760px){.byline{display:none}}
+  .topbar-right{display:flex;align-items:center;gap:1.1rem}
+  .social{display:flex;gap:.55rem;flex-wrap:wrap}
+  .social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--muted);transition:all .2s;text-decoration:none}
+  .social a:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .social svg{width:18px;height:18px}
+  .norden-foot{display:flex;flex-direction:column;gap:.5rem}
+  .norden-foot .handle{color:var(--fg)}
+
+  /* botão flutuante WhatsApp */
+  .wa-float{position:fixed;right:clamp(1rem,4vw,1.6rem);z-index:60;
+    bottom:calc(clamp(1rem,4vw,1.6rem) + env(safe-area-inset-bottom,0px));
+    display:inline-flex;align-items:center;gap:.55rem;height:56px;padding:0 18px;border-radius:999px;
+    background:#25D366;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.30);
+    font-family:var(--f-body);font-weight:600;font-size:.92rem;transition:transform .2s,box-shadow .2s}
+  .wa-float:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.36)}
+  .wa-float svg{width:27px;height:27px;flex:none}
+  @media(max-width:620px){.wa-float{padding:0;width:56px;justify-content:center}.wa-float .wa-label{display:none}}
+  @media(prefers-reduced-motion:no-preference){.wa-float{animation:waIn .4s ease .8s both}}
+  @keyframes waIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+
+  /* ---- Lightbox (ampliar imagens) ---- */
+  .zoomable{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    background:rgba(8,10,14,.95);padding:clamp(.5rem,3vw,2rem);overflow:auto;overscroll-behavior:contain}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:3px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55);cursor:zoom-in;background:#fff}
+  .lb img.zoom{max-width:none;max-height:none;cursor:zoom-out}
+  .lb-close{position:fixed;top:clamp(.6rem,2vw,1.2rem);right:clamp(.6rem,2vw,1.2rem);z-index:210;
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(18,20,24,.82);
+    color:var(--fg);font-size:1.5rem;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:all .2s}
+  .lb-close:hover{border-color:var(--brass);color:var(--brass-soft)}
+  .lb-hint{position:fixed;bottom:clamp(.8rem,3vw,1.6rem);left:50%;transform:translateX(-50%);z-index:210;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+  /* selo "ampliar" nas figuras de planta */
+  .amen-fig,.feature-fig{position:relative}
+  .zoom-badge{position:absolute;top:.7rem;right:.7rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;
+    padding:.4rem .65rem;border-radius:999px;background:rgba(18,20,24,.74);color:var(--fg);
+    font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+  .zoom-badge svg{width:13px;height:13px;stroke:currentColor;fill:none}
+
+
+  /* ================= complementos  ================= */
+  .brandmark{text-decoration:none}
+  .topbar .btn{white-space:nowrap}
+  .hero h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:clamp(.78rem,2vw,.95rem);letter-spacing:.62em;
+    color:var(--brass-soft);margin-top:1rem;padding-left:.2em}
+  .hero-img img{object-position:center 40%}
+  .hero-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,12,16,.72) 0%,rgba(10,12,16,.38) 45%,rgba(10,12,16,0) 75%)}
+  .hero-img::after{z-index:1}
+
+  /* pontos numerados (arquitetura) */
+  .points{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.6rem}
+  .pt-row{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;color:var(--muted)}
+  .pt-row .mk{font-family:var(--f-display);color:var(--brass);font-size:1.35rem;line-height:1.15;min-width:1.6rem}
+  .pt-row b{color:var(--fg);font-weight:500}
+
+  .loc-band{position:relative;overflow:hidden}
+  .loc-band .bg{position:absolute;inset:0;z-index:0}
+  .loc-band .bg img{width:100%;height:100%;object-fit:cover}
+  .loc-band .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,16,.78),rgba(10,12,16,.9))}
+  .loc-band .wrap{position:relative;z-index:2}
+  .address{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.2rem;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+  .address::before{content:"";width:26px;height:1px;background:var(--brass)}
+
+  /* galerias */
+  .world{margin-top:clamp(3rem,7vw,4.6rem)}
+  .world:first-of-type{margin-top:0}
+  .world-head{display:grid;grid-template-columns:1fr;gap:.6rem 2rem;align-items:end;margin-bottom:1.4rem}
+  @media(min-width:860px){.world-head{grid-template-columns:1fr 1.1fr}}
+  .world-head h3{font-size:clamp(1.8rem,4.6vw,2.6rem);font-weight:400}
+  .world-head h3 em{font-style:italic;font-weight:300;color:#9a7b33}
+  .world-head p{color:var(--muted-ink);max-width:52ch}
+  .world-items{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-ink);margin-top:.5rem}
+  .gal{display:grid;grid-template-columns:1fr;gap:.8rem}
+  @media(min-width:700px){.gal{grid-template-columns:repeat(6,1fr)}
+    .gal .w2{grid-column:span 2}.gal .w3{grid-column:span 3}.gal .w4{grid-column:span 4}.gal .w6{grid-column:span 6}}
+  .gal figure{margin:0;position:relative;border-radius:3px;overflow:hidden;background:#d9d4ca}
+  .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;transition:transform .6s ease}
+  @media(min-width:700px){.gal .tall img{aspect-ratio:auto;min-height:100%}}
+  .gal figure:hover img{transform:scale(1.025)}
+  .gal figcaption{position:absolute;left:0;bottom:0;padding:.55rem .85rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;
+    background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));width:100%;pointer-events:none}
+
+  /* plantas por tipologia */
+  .types{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:2.2rem}
+  @media(min-width:900px){.types{grid-template-columns:repeat(2,1fr)}}
+  .type{border:1px solid var(--line);border-radius:3px;background:var(--ink-2);display:flex;flex-direction:column;overflow:hidden}
+  .type figure{margin:0;background:#fff;padding:clamp(.8rem,2.5vw,1.2rem);position:relative;aspect-ratio:16/10;display:grid;place-items:center}
+  .type figure img{max-width:100%;max-height:100%;object-fit:contain}
+  .type .tx{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.4rem}
+  .type .pt{font-family:var(--f-display);font-size:1.55rem;color:var(--fg);line-height:1.15}
+  .type .pa{color:var(--brass-soft);font-size:.92rem;font-weight:400}
+  .type .pm{color:var(--muted);font-size:.86rem;line-height:1.6}
+  .type .units{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .type-more{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:1.4rem}
+  @media(min-width:760px){.type-more{grid-template-columns:repeat(2,1fr)}}
+  .type-more div{background:var(--ink-2);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.25rem}
+  .type-more b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--fg)}
+  .type-more span{color:var(--muted);font-size:.86rem}
+  .type figure.zoomable-wrap{cursor:zoom-in}
+
+  /* ficha técnica */
+  .spec{display:grid;grid-template-columns:1fr;gap:0;margin-top:1.6rem;border-top:1px solid var(--line-ink)}
+  @media(min-width:760px){.spec{grid-template-columns:repeat(2,1fr);column-gap:3rem}}
+  .spec div{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line-ink);font-size:.94rem}
+  .spec dt{color:var(--muted-ink)}
+  .spec dd{margin:0;color:var(--fg-ink);font-weight:400;text-align:right}
+
+
+  /* ================= Terrá: complementos ================= */
+  :root{ --sea:#14262B; }   /* azul-petróleo profundo: eco do mar de Jurerê no book */
+  .band-sea{background:var(--sea)}
+  .band-sea .stat{background:var(--sea)}
+  .band-sea .stats{background:rgba(196,165,105,.22)}
+  .band-sea .world-head h3{color:var(--fg)}
+  .band-sea .world-head h3 em{color:var(--brass-soft)}
+  .band-sea .world-head p{color:var(--fg);opacity:.8}
+  .band-sea .world-items{color:var(--brass-soft);opacity:.85}
+  .band-sea .gal figure{background:#0e1b1f}
+  .loc-band .gal{margin-top:2.4rem}
+  .hero-img img{object-position:center 55%}
+
+  /* citações dos arquitetos */
+  .quotes{display:grid;grid-template-columns:1fr;gap:1.6rem;margin-top:2rem}
+  @media(min-width:760px){.quotes{grid-template-columns:1fr 1fr;gap:2.4rem}}
+  .quote{border-left:1px solid var(--brass);padding:.2rem 0 .2rem 1.3rem}
+  .quote p{font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(1.2rem,2.6vw,1.45rem);line-height:1.4;color:var(--fg-ink)}
+  .quote span{display:block;margin-top:.8rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b33}
+
+  /* plantas com valor */
+  .group-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1.4rem;margin:clamp(2.6rem,6vw,3.6rem) 0 1.2rem;
+    border-bottom:1px solid var(--line);padding-bottom:.8rem}
+  .group-head:first-of-type{margin-top:0}
+  .group-head h3{font-size:clamp(1.7rem,4.4vw,2.4rem);color:var(--fg)}
+  .group-head h3 em{font-style:italic;font-weight:300;color:var(--brass-soft)}
+  .group-head span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .types{margin-top:0}
+  @media(min-width:900px){.types.t3{grid-template-columns:repeat(3,1fr)}}
+  .types .type figure{aspect-ratio:auto;height:clamp(240px,30vw,340px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+  .types.t3 .type figure{height:clamp(230px,24vw,290px)}
+  .types .type figure img{width:100%;height:100%;object-fit:contain}
+  .type .price{display:flex;flex-direction:column;gap:.1rem;margin-top:.7rem;padding-top:.8rem;border-top:1px solid var(--line)}
+  .type .price small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .type .price b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.55rem,4vw,1.9rem);color:var(--brass-soft);line-height:1.1;font-variant-numeric:tabular-nums}
+  .type.noimg .tx{padding-top:1.6rem}
+  .type .ask{margin-top:.9rem;align-self:flex-start;font-size:.76rem;padding:.55rem 1rem}
+  .type .pt,.type .price b,.stat .n,.group-head h3{font-variant-numeric:lining-nums tabular-nums}
+  .price-note{color:var(--muted);font-size:.8rem;margin-top:1.6rem;max-width:80ch;line-height:1.7}
+
+  /* gestão */
+  .partners{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+</style>
+
+<!-- Medição 100% pelo Google Tag Manager (GTM-NJSG86T).
+     O clique no WhatsApp empurra o evento "contato_whatsapp" no dataLayer. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function trackWhats(){
+    try{ window.dataLayer.push({ event: 'contato_whatsapp', item: 'Terrá Jurerê' }); }catch(e){}
+  }
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJSG86T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Marca: três ondas (mar de Jurerê). Traço simples, sem copiar o logotipo. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="terramark" viewBox="0 0 48 48">
+  <path d="M6 18c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 25c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 32c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol></svg>
+
+<header class="topbar" id="topbar">
+  <a class="brandmark" href="#top" aria-label="Terrá Jurerê">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#terramark"/></svg>
+    <b>TERRÁ</b>
+  </a>
+  <div class="topbar-right">
+    <span class="byline">Atendimento privativo · <b>Norden Imóveis</b></span>
+    <a class="btn btn-brass" href="#contato" data-wa>Falar com especialista</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/fachada-mobile.jpg">
+        <img src="img/fachada-noite.jpg" alt="Fachada iluminada do Terrá Jurerê ao entardecer, com jardins nas varandas e coqueiros" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-inner wrap">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#terramark"/></svg>
+      <h1>TERRÁ<small>JURERÊ</small></h1>
+      <p class="tagline">Um novo jeito de viver em Jurerê.</p>
+      <p class="sub">Arquitetura wellness, em que cada ambiente funciona como extensão natural do bem-estar. Apartamentos de 1 a 3 dormitórios, gardens e lojas.</p>
+      <div class="meta"><span>Jurerê</span><span class="dot"></span><span>Florianópolis</span><span class="dot"></span><span>Conceito wellness</span></div>
+      <div class="cta-row">
+        <a class="btn btn-brass" href="#contato" data-wa>Agendar apresentação</a>
+        <a class="btn btn-ghost" href="#plantas">Ver plantas e valores</a>
+      </div>
+      <p style="margin-top:1.3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)">Grupo Maier + Planner · Atendimento privativo <span style="color:var(--brass-soft)">Norden Imóveis</span></p>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="band-light" id="empreendimento">
+    <div class="wrap manifesto">
+      <div class="stack">
+        <span class="eyebrow">Terrá Jurerê · Wellness</span>
+        <h2 class="lede">Bem-estar como qualidade silenciosa do morar.</h2>
+      </div>
+      <div class="stack measure">
+        <p>O Terrá Jurerê nasce da compreensão de que bem-estar não se resume a espaços isolados, mas se constrói na forma como o edifício se vive ao longo do tempo.</p>
+        <p>Aqui, o bem-estar é pensado como algo contínuo, intuitivo e acessível, capaz de acompanhar diferentes idades, ritmos e modos de uso. Não como evento pontual, mas como uma qualidade que regula, sustenta e amplia a qualidade de vida.</p>
+        <div class="tags"><span class="tag">1 a 3 dormitórios</span><span class="tag">Gardens</span><span class="tag">Plantas individualizadas</span><span class="tag">Lojas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JURERÊ -->
+  <section class="loc-band" id="localizacao">
+    <div class="bg"><img src="img/praia.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Localização · Jurerê</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:20ch">Natureza. Sofisticação. Tranquilidade.</h2>
+        <p class="measure" style="color:var(--fg);opacity:.88">Jurerê é onde o dia começa mais devagar. O mar se estende em um azul que muda de tom a cada hora, e a areia branca convida a caminhadas sem pressa.</p>
+        <p class="measure" style="color:var(--fg);opacity:.72">Do tupi-guarani, Jurerê remete aos cestos de pesca dos primeiros habitantes da região, uma herança ancestral que hoje dá nome a um dos endereços mais exclusivos do litoral catarinense.</p>
+      </div>
+      <div class="gal">
+        <figure class="w4"><img class="zoomable" src="img/localizacao.jpg" alt="Vista aérea de Jurerê com a marcação do Terrá e o mar ao fundo" loading="lazy"><figcaption>O Terrá no bairro</figcaption></figure>
+        <figure class="w2 tall"><img class="zoomable" src="img/trilha.jpg" alt="Passarela de madeira entre a vegetação de restinga chegando à praia" loading="lazy"><figcaption>O caminho até o mar</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/por-do-sol.jpg" alt="Pôr do sol sobre a praia de Jurerê" loading="lazy"><figcaption>O fim de tarde</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/praia.jpg" alt="Família na areia branca de Jurerê, com os morros ao fundo" loading="lazy"><figcaption>Areia branca, mar calmo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITETURA -->
+  <section class="band-light" id="arquitetura">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-media"><img class="zoomable" src="img/fachada-detalhe.jpg" alt="Detalhe da fachada do Terrá com varandas escalonadas e jardins" loading="lazy"></div>
+        <div class="stack">
+          <span class="eyebrow">Arquitetura autoral · AF Arquitetura</span>
+          <h2 style="font-size:clamp(2rem,5vw,2.9rem);max-width:18ch">Os jardins se estendem pelas fachadas.</h2>
+          <p class="measure" style="color:var(--muted-ink)">Os espaços se abrem para o verde. A luz natural entra, circula e permanece. O Wellness Integrado se materializa na arquitetura do Terrá, que atua como sistema de bem-estar.</p>
+          <div class="quotes">
+            <div class="quote"><p>“O conceito de Wellness do Terrá foi desenvolvido tanto pensando no território, que ele está inserido em Jurerê, em toda questão da praia, de uma vida mais saudável.”</p><span>Barbara Schumacher · arquiteta</span></div>
+            <div class="quote"><p>“A arquitetura do Terrá visa criar um produto que permaneça desejado em 10 anos, pois no mercado imobiliário, a relevância futura é tão importante quanto a impressão atual.”</p><span>André Fortunari · arquiteto</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="gal" style="margin-top:clamp(2.4rem,6vw,3.4rem)">
+        <figure class="w3"><img class="zoomable" src="img/fachada-dia.jpg" alt="Fachada do Terrá durante o dia, com gramado e coqueiro" loading="lazy"><figcaption>Fachada</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/fachada-b2.jpg" alt="Perspectiva da fachada com a sequência de varandas ajardinadas" loading="lazy"><figcaption>Fachada · detalhes</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="band-ink2">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">O edifício</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Um ecossistema completo de qualidade de vida.</h2>
+        <p class="measure" style="color:var(--muted)">Lojas e hall no térreo. No 2º pavimento, a área de lazer wellness, de ponta a ponta, ao lado dos gardens. Acima, apartamentos de 1 a 3 dormitórios com plantas individualizadas, alguns com garden e piscina privativa nos pavimentos superiores.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="n">1–3</span><span class="l">Dormitórios</span></div>
+        <div class="stat"><span class="n">47–160</span><span class="l">m² privativos</span></div>
+        <div class="stat"><span class="n">2º</span><span class="l">Pavimento de lazer</span></div>
+        <div class="stat"><span class="n">AF</span><span class="l">Arquitetura autoral</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAZER WELLNESS -->
+  <section class="band-sea" id="lazer">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lazer wellness</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Espaços pensados para corpo, mente e rotina.</h2>
+        <p class="measure" style="color:var(--fg);opacity:.82">Os ambientes do Terrá funcionam como extensões naturais do Wellness, integrando-se para criar uma experiência contínua de bem-estar.</p>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Água <em>· piscinas e terraço</em></h3>
+          <div><p>Piscina com deck e lazer descoberto, piscina climatizada coberta e o deck tropical com hidromassagens entre os jardins.</p>
+          <p class="world-items">Piscina · Piscina climatizada · Deck tropical · Terraço wellness · Infantil</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w6"><img class="zoomable" src="img/terraco.jpg" alt="Terraço wellness com piscina, guarda-sol e jardins junto ao edifício" loading="lazy" style="aspect-ratio:21/9"><figcaption>Terraço wellness</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/piscina-climatizada.jpg" alt="Piscina climatizada coberta com espreguiçadeiras e vista para o verde" loading="lazy"><figcaption>Piscina climatizada</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/terraco-2.jpg" alt="Piscina do terraço cercada de vegetação tropical" loading="lazy"><figcaption>Piscina</figcaption></figure>
+          <figure class="w2 tall"><img class="zoomable" src="img/deck-tropical.jpg" alt="Deck tropical com hidromassagens entre a vegetação" loading="lazy"><figcaption>Deck tropical</figcaption></figure>
+          <figure class="w4"><img class="zoomable" src="img/lounge.jpg" alt="Lounge verde coberto, aberto para o jardim" loading="lazy"><figcaption>Lounge verde</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Corpo <em>· spa e movimento</em></h3>
+          <div><p>O Oásis Spa e a sauna em madeira para desacelerar. O Espaço Wellness, aberto para o verde, para o treino e as práticas de cada dia.</p>
+          <p class="world-items">Oásis Spa · Sauna · Espaço Wellness · Fitness</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w4"><img class="zoomable" src="img/wellness.jpg" alt="Espaço Wellness com tatames e grandes janelas para o jardim" loading="lazy"><figcaption>Espaço Wellness</figcaption></figure>
+          <figure class="w2 tall"><img class="zoomable" src="img/sauna.jpg" alt="Sauna revestida em madeira" loading="lazy"><figcaption>Sauna</figcaption></figure>
+          <figure class="w6"><img class="zoomable" src="img/spa.jpg" alt="Oásis Spa com espreguiçadeiras, cortinas leves e muxarabi de madeira" loading="lazy" style="aspect-ratio:21/9"><figcaption>Oásis Spa</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="world-head">
+          <h3>Convívio <em>· família e encontros</em></h3>
+          <div><p>O Espaço Harmonia para reunir a família e os amigos, o Kids Club para as crianças e um hall de entrada com pé-direito duplo.</p>
+          <p class="world-items">Espaço Harmonia · Festas · Kids Club · Hall de entrada</p></div>
+        </div>
+        <div class="gal">
+          <figure class="w3"><img class="zoomable" src="img/harmonia.jpg" alt="Espaço Harmonia com mesa de jantar, cozinha e estar" loading="lazy"><figcaption>Espaço Harmonia</figcaption></figure>
+          <figure class="w3"><img class="zoomable" src="img/kids.jpg" alt="Kids Club com arcos, estantes e mesinhas" loading="lazy"><figcaption>Kids Club</figcaption></figure>
+          <figure class="w2 tall"><img class="zoomable" src="img/hall.jpg" alt="Hall de entrada com pé-direito duplo e escada helicoidal" loading="lazy"><figcaption>Hall de entrada</figcaption></figure>
+          <figure class="w4" style="background:#1a2a2e"><img class="zoomable" src="img/planta-lazer.jpg" alt="Planta humanizada da área de lazer no 2º pavimento" loading="lazy" style="object-fit:contain"><figcaption>Planta da área de lazer · ampliar</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERIORES -->
+  <section class="band-light" id="interiores">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Tipologias</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Madeira, luz natural e o verde por perto.</h2>
+      </div>
+      <div class="gal">
+        <figure class="w3"><img class="zoomable" src="img/apto-1d.jpg" alt="Interior de apartamento de 1 dormitório com cozinha em madeira e sacada" loading="lazy"><figcaption>1 dormitório</figcaption></figure>
+        <figure class="w3"><img class="zoomable" src="img/garden.jpg" alt="Garden de 1 dormitório com deck, árvore e sofá ao ar livre" loading="lazy"><figcaption>1 dormitório garden</figcaption></figure>
+        <figure class="w6"><img class="zoomable" src="img/apto-3d.jpg" alt="Living de apartamento de 3 dormitórios com cozinha integrada e mesa de jantar" loading="lazy" style="aspect-ratio:21/9"><figcaption>3 dormitórios</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANTAS E VALORES -->
+  <section class="band-ink2" id="plantas">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Plantas &amp; valores</span>
+        <h2 style="font-size:clamp(2rem,5.5vw,3.2rem);max-width:22ch">Qual planta é a sua?</h2>
+        <p class="measure" style="color:var(--muted)">Plantas individualizadas, de 1 a 3 dormitórios. Em cada uma, o valor de partida entre as unidades disponíveis. Toque na planta para ampliar.</p>
+      </div>
+
+      <div class="group-head"><h3>1 dormitório <em>· e garden</em></h3><span>47 a 69 m² privativos</span></div>
+      <div class="types t3">
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-305.jpg" alt="Planta de 1 dormitório com 47,63 m², living integrado e sacada" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 305 · 0 a 1 vaga</span><span class="pt">1 dormitório</span><span class="pa">47,63 m² privativos</span><span class="pm">Living e cozinha integrados, dormitório com armário e sacada com churrasqueira.</span>
+            <div class="price"><small>A partir de</small><b>R$ 578.630</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-303.jpg" alt="Planta de 1 dormitório com 56,59 m², living de 26,88 m² e sacada" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 303 · 0 a 1 vaga</span><span class="pt">1 dormitório</span><span class="pa">56,59 m² privativos</span><span class="pm">Living de 26,88 m² com mesa de jantar, dormitório de 12,46 m² e sacada.</span>
+            <div class="price"><small>A partir de</small><b>R$ 808.449</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-205.jpg" alt="Planta do 1 dormitório garden com 68,89 m² e garden de 23,90 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 205 · 2º pavimento</span><span class="pt">1 dormitório garden</span><span class="pa">68,89 m² privativos</span><span class="pm">O garden de 23,90 m² prolonga o living para o ar livre, no mesmo pavimento do lazer.</span>
+            <div class="price"><small>A partir de</small><b>R$ 672.339</b></div></div>
+        </div>
+      </div>
+
+      <div class="group-head"><h3>2 dormitórios <em>· ou 2 suítes</em></h3><span>70 a 84 m² privativos</span></div>
+      <div class="types">
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-310.jpg" alt="Planta de 1 suíte e 1 dormitório com 70,09 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 310 · 2 vagas</span><span class="pt">1 suíte + 1 dormitório</span><span class="pa">70,09 m² privativos</span><span class="pm">Suíte e dormitório lado a lado, dois banheiros, living de 27,10 m² e sacada.</span>
+            <div class="price"><small>A partir de</small><b>R$ 1.112.324</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-316.jpg" alt="Planta de 2 suítes com 76,57 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 316 · 1 a 2 vagas</span><span class="pt">2 suítes</span><span class="pa">76,57 m² privativos</span><span class="pm">Duas suítes, lavabo, living de 28,03 m² com mesa de jantar e sacada com churrasqueira.</span>
+            <div class="price"><small>A partir de</small><b>R$ 1.113.446</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-320.jpg" alt="Planta de 2 suítes com 82,74 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 320 · 1 vaga</span><span class="pt">2 suítes</span><span class="pa">82,74 m² privativos</span><span class="pm">Duas suítes, lavabo, área de serviço e living de 23,97 m² voltado à sacada.</span>
+            <div class="price"><small>A partir de</small><b>R$ 1.124.535</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-304.jpg" alt="Planta de 1 suíte e 1 dormitório com 83,68 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 304 · 1 a 2 vagas</span><span class="pt">1 suíte + 1 dormitório</span><span class="pa">83,68 m² privativos</span><span class="pm">Suíte de 17,28 m², dormitório, dois banheiros e living de 29,65 m² com sacada.</span>
+            <div class="price"><small>A partir de</small><b>R$ 1.137.353</b></div></div>
+        </div>
+      </div>
+
+      <div class="group-head"><h3>3 dormitórios <em>· e 3 suítes</em></h3><span>95 a 142 m² privativos</span></div>
+      <div class="types">
+        <div class="type noimg">
+          <div class="tx"><span class="units">Unidades especiais · 2 vagas</span><span class="pt">3 dormitórios (2 suítes)</span><span class="pa">95,26 m² privativos</span><span class="pm">Unidades de planta especial. Peça a planta a um especialista da Norden.</span>
+            <div class="price"><small>A partir de</small><b>R$ 1.357.261</b></div>
+            <a class="btn btn-ghost ask" href="#contato" data-wa>Receber a planta</a></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-312.jpg" alt="Planta de 3 suítes com 131,84 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 312 · 2 vagas</span><span class="pt">3 suítes</span><span class="pa">131,84 m² privativos</span><span class="pm">Três suítes, lavabo, living de 39,70 m² e sacada de 16,22 m².</span>
+            <div class="price"><small>A partir de</small><b>R$ 2.050.055</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-313.jpg" alt="Planta de 3 suítes com 133,51 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 313 · 2 vagas</span><span class="pt">3 suítes</span><span class="pa">133,51 m² privativos</span><span class="pm">Três suítes, lavabo, living de 41,07 m², sacada de 16,29 m² e uma segunda sacada junto à suíte.</span>
+            <div class="price"><small>A partir de</small><b>R$ 2.118.716</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-302.jpg" alt="Planta de 3 suítes com 140,28 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 302 · 2 vagas</span><span class="pt">3 suítes</span><span class="pa">140,28 m² privativos</span><span class="pm">Três suítes, lavabo, living de 45,91 m² e sacada de 16,36 m².</span>
+            <div class="price"><small>A partir de</small><b>R$ 2.226.261</b></div></div>
+        </div>
+        <div class="type">
+          <figure><span class="zoom-badge"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> Ampliar</span><img class="zoomable" src="img/planta-301.jpg" alt="Planta de 3 suítes com 141,86 m²" loading="lazy"></figure>
+          <div class="tx"><span class="units">Planta 301 · 2 vagas</span><span class="pt">3 suítes</span><span class="pa">141,86 m² privativos</span><span class="pm">Três suítes, lavabo, living de 40,36 m² e a maior sacada do pavimento, com 21,12 m².</span>
+            <div class="price"><small>A partir de</small><b>R$ 2.251.756</b></div></div>
+        </div>
+        <div class="type noimg">
+          <div class="tx"><span class="units">Térreo · voltadas para a rua</span><span class="pt">Lojas</span><span class="pa">55,89 a 85,40 m²</span><span class="pm">Lojas no térreo do Terrá, para quem busca um ponto comercial em Jurerê.</span>
+            <div class="price"><small>A partir de</small><b>R$ 757.916</b></div>
+            <a class="btn btn-ghost ask" href="#contato" data-wa>Consultar as lojas</a></div>
+        </div>
+      </div>
+
+      <p class="price-note">Valores de tabela por planta, considerando apenas as unidades disponíveis, e sujeitos a alteração e à disponibilidade no momento do atendimento. Condições de pagamento e simulação por unidade com um especialista da Norden. Plantas ilustrativas, sem escala; o mobiliário não faz parte do imóvel.</p>
+    </div>
+  </section>
+
+  <!-- ESTRUTURAÇÃO E GESTÃO -->
+  <section class="band-light">
+    <div class="wrap split rev">
+      <div class="split-media"><img class="zoomable" src="img/bike.jpg" alt="Casal pedalando por um caminho entre a vegetação" loading="lazy"></div>
+      <div class="stack">
+        <span class="eyebrow">Estruturação e gestão</span>
+        <h2 style="font-size:clamp(2rem,5vw,2.8rem);max-width:18ch">Grupo Maier + Planner.</h2>
+        <p class="measure" style="color:var(--muted-ink)">O Terrá é resultado de uma atuação integrada entre o Grupo Maier e a Planner, unindo visão estratégica, desenvolvimento imobiliário e gestão especializada.</p>
+        <p class="measure" style="color:var(--muted-ink)">Desde a identificação e negociação do terreno até a concepção do projeto e a condução do empreendimento, todas as etapas são pensadas de forma coordenada, com um único objetivo: criar um ativo sólido, bem estruturado e com alto potencial de valorização.</p>
+        <div class="partners"><span class="tag">Grupo Maier</span><span class="tag">Planner</span><span class="tag">AF Arquitetura</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contato">
+    <div class="cta-bg"><img src="img/por-do-sol.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <span class="eyebrow">Atendimento privativo Norden</span>
+      <h2 style="margin-top:.8rem">Conheça o Terrá com calma, no seu tempo.</h2>
+      <p style="color:var(--fg);opacity:.85;max-width:48ch;margin-inline:auto;margin-top:1rem">Apresentação completa, plantas, valores por unidade e condições com um especialista da Norden Imóveis. Um atendimento dedicado, consultivo e reservado.</p>
+      <a class="phone" id="phoneText" href="#" data-wa>WhatsApp (48) 0 0000-0000</a>
+      <div class="cta-row">
+        <a class="btn btn-brass" href="#" data-wa>Falar agora no WhatsApp</a>
+        <a class="btn btn-ghost" href="#" data-wa>Receber plantas e valores</a>
+      </div>
+      <div class="social" aria-label="Redes da Norden Imóveis" style="justify-content:center;margin-top:1.4rem">
+        <a href="https://instagram.com/nordenimoveis" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/101831059524746" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3 0-1.35-.1-2.5-.1-2.45 0-4.1 1.5-4.1 4.2v2.3H8.0V14h2.3v8z"/></svg></a>
+        <a href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7-1.8c1.8 1 3.9 1.5 6 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.2-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.3 10.2 4.8 16 4.8s10.5 4.5 10.5 10.1S21.8 24.6 16 24.6zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5z"/></svg></a>
+        <a href="https://nordenimoveis.com.br" target="_blank" rel="noopener" aria-label="Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg></a>
+      </div>
+      <p class="note">Atendimento privativo Norden Imóveis · @nordenimoveis · Imagens meramente ilustrativas.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack" style="gap:1rem">
+        <span class="brandmark"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:30px;color:var(--brass)"><use href="#terramark"/></svg><b>TERRÁ</b></span>
+        <p style="max-width:34ch">Terrá Jurerê · conceito wellness em Jurerê, Florianópolis. Estruturação e gestão Grupo Maier + Planner, arquitetura AF Arquitetura.</p>
+      </div>
+      <div>
+        <h4>Empreendimento</h4>
+        <p>Terrá Jurerê<br>Jurerê — Florianópolis/SC</p>
+      </div>
+      <div class="norden-foot">
+        <h4>Atendimento privativo</h4>
+        <p class="handle" style="font-family:var(--f-display);font-size:1.3rem;color:var(--fg)">Norden Imóveis</p>
+        <p>Consultoria em imóveis de alto padrão em Florianópolis e região.</p>
+        <p><a href="https://nordenimoveis.com.br" target="_blank" rel="noopener">nordenimoveis.com.br</a><br>
+           <a href="https://instagram.com/nordenimoveis" target="_blank" rel="noopener">@nordenimoveis</a></p>
+      </div>
+    </div>
+    <p class="disclaimer">Imagens e perspectivas meramente ilustrativas, que mostram a intenção de uso e de ambientação; vegetação representada em estágio adulto. Plantas ilustrativas, sem escala, com mobiliário sugerido que não faz parte do imóvel; áreas privativas conforme o material do empreendimento, sujeitas a ajustes de projeto e aprovação municipal. Valores "a partir de" referentes à tabela vigente das unidades disponíveis, sujeitos a alteração sem aviso e à confirmação de disponibilidade. Estruturação e gestão: Grupo Maier + Planner. Arquitetura: AF Arquitetura. Atendimento: Norden Imóveis.</p>
+  </div>
+</footer>
+
+
+<!-- Botão flutuante WhatsApp (acompanha a rolagem) -->
+<a class="wa-float" href="#" data-wa aria-label="Falar no WhatsApp com a Norden">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7-1.8c1.8 1 3.9 1.5 6 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.2-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.3 10.2 4.8 16 4.8s10.5 4.5 10.5 10.1S21.8 24.6 16 24.6zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5z"/></svg>
+  <span class="wa-label">Fale no WhatsApp</span>
+</a>
+
+<!-- Lightbox para ampliar imagens (renders e plantas) -->
+<div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagem ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Fechar">&times;</button>
+  <img id="lbImg" src="" alt="">
+  <span class="lb-hint">Toque na imagem para ampliar · ESC para fechar</span>
+</div>
+
+<script>
+  // Número de WhatsApp oficial da Norden (landings).
+  var WHATS = "5548988408680";
+  var MSG = encodeURIComponent("Olá! Tenho interesse no Terrá Jurerê e gostaria de receber a apresentação, as plantas e os valores.");
+  var waHref = "https://wa.me/" + WHATS + "?text=" + MSG;
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = waHref; a.target = "_blank"; a.rel = "noopener"; a.addEventListener('click', trackWhats); });
+  try{
+    var d = WHATS.replace(/^55/,'');
+    var tel = "(" + d.slice(0,2) + ") " + d.slice(2,3) + " " + d.slice(3,7) + "-" + d.slice(7);
+    var pt = document.getElementById('phoneText'); if(pt) pt.textContent = "WhatsApp " + tel;
+  }catch(e){}
+
+  // topbar sólida ao rolar
+  var tb = document.getElementById('topbar');
+  var onScroll = function(){ tb.classList.toggle('solid', window.scrollY > 40); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Lightbox: clique na imagem abre ampliada; clique de novo vê em tamanho real.
+  (function(){
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var closeBtn = document.getElementById('lbClose');
+    function open(src, alt){
+      lbImg.src = src; lbImg.alt = alt || ''; lbImg.classList.remove('zoom');
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow = ''; lbImg.src = '';
+    }
+    document.querySelectorAll('.zoomable').forEach(function(img){
+      img.addEventListener('click', function(){ open(img.currentSrc || img.src, img.alt); });
+    });
+    lbImg.addEventListener('click', function(e){ e.stopPropagation(); lbImg.classList.toggle('zoom'); lb.scrollTo(0,0); });
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  })();
+</script>
+</body>
+</html>
