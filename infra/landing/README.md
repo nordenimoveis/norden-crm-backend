@@ -9,7 +9,7 @@ Google Ads, WhatsApp, Instagram e integração numa seção do site da Norden.
 > outra conversa. Ao criar algo novo, copie uma landing existente e troque o
 > conteúdo; não comece do zero.
 
-Landings atuais: `wave`, `sky`, `aura`, `physis`, `nexo`, `terra`.
+Landings atuais: `wave`, `sky`, `aura`, `physis`, `nexo`, `terra`, `austro`.
 
 ---
 
@@ -169,3 +169,19 @@ sai `materiais.nordenimoveis.com.br/<slug>`.
 5. Garanta o DNS **A** do subdomínio apontando para o IP da VPS (uma vez só).
 
 Pronto: a landing fica no ar em `https://materiais.nordenimoveis.com.br/<slug>`.
+
+---
+
+## 8. Filme local (vídeo próprio, sem YouTube)
+
+Quando o material vem em clipes curtos (ex.: `austro`), montamos um filme com
+ffmpeg e servimos o arquivo da própria pasta, em `<slug>/video/`:
+
+- `video/<slug>-apresentacao.mp4` — H.264, 720×1280, sem áudio, `+faststart`
+  (~8 MB para ~50 s). `preload="none"`: só baixa quando a pessoa clica no play.
+- `video/<slug>-poster.jpg` — capa do player.
+- Componente `.film` / `.film-frame` no `austro/index.html`: capa + botão de play,
+  vídeo vertical ao lado do texto no desktop e em largura total no celular.
+  Empurra `video_play` no dataLayer no primeiro play.
+- Sem trilha sonora de terceiros (direitos autorais). Se houver trilha licenciada,
+  mixar depois e manter o player com `controls`.
