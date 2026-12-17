@@ -9,7 +9,7 @@ Google Ads, WhatsApp, Instagram e integração numa seção do site da Norden.
 > outra conversa. Ao criar algo novo, copie uma landing existente e troque o
 > conteúdo; não comece do zero.
 
-Landings atuais: `wave`, `sky`, `aura`, `physis`, `nexo`, `terra`, `austro`, `esquina86`.
+Landings atuais: `wave`, `sky`, `aura`, `physis`, `nexo`, `terra`, `austro`, `esquina86`, `zenn`.
 
 ---
 
@@ -185,3 +185,8 @@ ffmpeg e servimos o arquivo da própria pasta, em `<slug>/video/`:
   Empurra `video_play` no dataLayer no primeiro play.
 - Sem trilha sonora de terceiros (direitos autorais). Se houver trilha licenciada,
   mixar depois e manter o player com `controls`.
+- **Filme a partir de imagens estáticas** (ex.: `zenn`): renders com movimento lento
+  (aproximação/panorâmica), cortes no compasso da trilha e legendas com dados do
+  material oficial. A trilha do `zenn` é **original, composta por código** (sem
+  direitos de terceiros), mixada no próprio arquivo. A versão 1080×1920 para
+  Reels/Stories fica nos arquivos do projeto, não no repositório.
