@@ -61,11 +61,11 @@ function parseOwnerCsv(csv: string): { manager: string | null; rows: { name: str
   }
   if (headerIdx === -1) return { manager: null, rows: [] };
 
-  // Responsável = linha não-vazia mais próxima acima do cabeçalho que não seja
-  // "Total" nem um número.
+  // Responsável = 1ª célula da linha não-vazia mais próxima acima do cabeçalho
+  // que não seja "Total" nem um número. (Usa a célula p/ tolerar ";" no fim.)
   let manager: string | null = null;
   for (let i = headerIdx - 1; i >= 0; i--) {
-    const raw = unquote(lines[i] ?? '');
+    const raw = cells(lines[i] ?? '')[0] ?? '';
     if (!raw) continue;
     if (/^total$/i.test(raw) || /^\d+$/.test(raw)) continue;
     manager = raw;
