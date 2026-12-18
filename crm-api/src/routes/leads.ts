@@ -105,6 +105,8 @@ function view(l: Lead & { brokerName?: string | null; lastCampaignName?: string 
     aiSummary: l.aiSummary,
     aiSuggestedTemperature: l.aiSuggestedTemperature,
     aiUpdatedAt: l.aiUpdatedAt,
+    convertedAt: l.convertedAt,
+    dealValue: l.dealValue,
     createdAt: l.createdAt,
     updatedAt: l.updatedAt,
   };
