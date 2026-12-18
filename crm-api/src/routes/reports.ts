@@ -48,14 +48,16 @@ export default async function reportRoutes(app: FastifyInstance) {
    */
   app.get('/reports/by-origin', async (req) => {
     const { days } = z.object({ days: z.coerce.number().int().min(1).max(3650).default(365) }).parse(req.query);
-    const since = new Date(Date.now() - days * 86_400_000);
+    // String ISO (não Date): a comparação é contra uma expressão `coalesce(...)` crua,
+    // e o Drizzle só converte Date quando o lado esquerdo é uma coluna. Passamos a data
+    // como texto com cast explícito para não quebrar o postgres-js.
+    const since = new Date(Date.now() - days * 86_400_000).toISOString();
 
     // Data efetiva = conversão (Imobzi) ou criação. Origem = campaign ?? source.
-    const effDate = sql`coalesce(${leads.convertedAt}, ${leads.createdAt})`;
     const origin = sql<string>`coalesce(nullif(trim(${leads.campaign}), ''), ${leads.source}::text)`;
     const month = sql<string>`to_char(coalesce(${leads.convertedAt}, ${leads.createdAt}), 'YYYY-MM')`;
     const empreendimento = sql<string>`nullif(trim(${leads.interest}), '')`;
-    const within = gte(effDate, since);
+    const within = sql`coalesce(${leads.convertedAt}, ${leads.createdAt}) >= ${since}::timestamptz`;
 
     const [byOrigin, monthly, byEmpreendimento] = await Promise.all([
       db
