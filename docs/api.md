@@ -120,6 +120,7 @@ corpo (formato documentado do Chatwoot). A URL precisa ser acessível sem login.
 | GET / POST | `/users` | Gestor: listar e criar usuários |
 | PATCH | `/users/:id` | Gestor: nome, papel, ativo, roleta (`inRotation`), senha, `chatwootAgentId`, `chatwootToken` |
 | GET | `/reports/summary?days=30` | Gestor: funil, origens, desempenho por corretor, temperatura, saúde da régua |
+| GET | `/reports/by-origin?days=365` | Gestor: por origem (inclui Base Antiga do Imobzi), por mês e por empreendimento, com valor em negócios. Usa a data de conversão. |
 
 ## Integrações (não usadas pelo painel)
 
@@ -133,7 +134,9 @@ corpo (formato documentado do Chatwoot). A URL precisa ser acessível sem login.
 | `POST /internal/leads/assign-responders` | idem | Backfill: atribui pela roleta os leads que já responderam mas estão sem corretor. `{ total, assigned, skipped }` |
 | `POST /internal/ai/result` | idem | n8n (Claude) |
 | `POST /internal/retomada/run` | idem | n8n (semanal): gera rascunhos de retomada (IA) para leads frios/esfriados. `?limit=N`. `{ group1, group2, queued, skipped }` |
-| `POST /internal/imobzi/import` | idem | Importa Contatos do Imobzi (Base Antiga). `{ max?, dryRun? }` |
+| `POST /internal/imobzi/import` | idem | Importa Contatos do Imobzi (Base Antiga) com origem + data de conversão. `{ max?, dryRun? }` |
+| `POST /internal/imobzi/deals-import` | idem | Importa Negócios do Imobzi: imóvel, valor, data de conversão, responsável e etapa. `{ max?, dryRun? }` |
+| `POST /internal/imobzi/full-import` | idem | n8n (06, diário 06h): Contatos + Negócios em sequência. `{ dryRun? }` → `{ contacts, deals }` |
 | `POST /internal/imobzi/sync-owners` | idem | Sincroniza o corretor responsável dos negócios do Imobzi. `{ max?, dryRun? }` |
 
 ### Sincronização do responsável do Imobzi (`/internal/imobzi/sync-owners`)

@@ -82,7 +82,7 @@ Contexto permanente para o Claude Code. Leia antes de qualquer tarefa. Responda 
 infra/     docker-compose.yml, Caddyfile, .env.example, gerar-segredos.sh, backup.sh
 crm-api/   API Node.js + TypeScript (Fastify 5, Drizzle ORM, PostgreSQL, Zod 4, Luxon)
 painel/    Front-end Next.js 15 (App Router) + React 19 + TypeScript + Tailwind + shadcn/ui
-n8n/       01 executor da cadência · 02 assistente Claude · 03 leads do Meta Ads
+n8n/       01 cadência · 02 assistente Claude · 03 leads do Meta Ads · 04 campanhas · 05 retomada semanal · 06 Imobzi diário
 docs/      api.md (referência da API) · templates-whatsapp.md
 ```
 
