@@ -40,6 +40,53 @@ export interface OwnerCsvResult {
   divergent: number;
   /** Receberam o corretor nesta execução (0 em dryRun). */
   assigned: number;
+  /** Correções de nome de ALTA confiança (placeholder + e-mail nome.sobrenome). */
+  nameSuggestions: { leadId: string; oldName: string; newName: string }[];
+  /** Nomes corrigidos nesta execução (0 se não aplicado). */
+  namesApplied: number;
+}
+
+const PLACEHOLDER_TOKENS = /^(naoinformado|nao|informado|nd|n|sn|x|s\/n)$/;
+/** Palavras no e-mail que não são sobrenome. */
+const NON_SURNAME = new Set([
+  'contabil', 'adv', 'advogado', 'info', 'contato', 'imoveis', 'imovel', 'oficial', 'corretor',
+  'arq', 'dr', 'dra', 'eng', 'prof', 'atendimento', 'financeiro', 'comercial', 'vendas', 'adm', 'imob',
+]);
+
+function norm(s: string): string {
+  return s.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+}
+function title(s: string): string {
+  return s.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+}
+function hasVowel(s: string): boolean {
+  return /[aeiouy]/.test(s);
+}
+
+/** Nome é placeholder? (só 1 token, ou o último token é "Naoinformado"/"N/d"/etc.) */
+function isPlaceholderName(name: string): boolean {
+  const n = norm(name);
+  if (/n\/d/.test(n)) return true;
+  const toks = n.split(/\s+/).filter(Boolean);
+  if (toks.length <= 1) return true;
+  return PLACEHOLDER_TOKENS.test(toks[toks.length - 1] ?? '');
+}
+
+/**
+ * Sugere um nome só quando é SEGURO: o nome atual é placeholder e o e-mail tem
+ * formato "primeiro.sobrenome" (separado por . _ -) cujo PRIMEIRO token bate com
+ * o primeiro nome atual, e o sobrenome tem vogal (evita "Bgn", "Gsf").
+ */
+function suggestName(currentName: string, email: string): string | null {
+  if (!isPlaceholderName(currentName)) return null;
+  const first = norm(currentName).split(/\s+/).filter(Boolean)[0];
+  if (!first) return null;
+  const local = email.split('@')[0] ?? '';
+  const toks = norm(local).split(/[._\-]+/).map((t) => t.replace(/[0-9]/g, '')).filter((t) => /^[a-z]{2,}$/.test(t));
+  if (toks.length >= 2 && toks[0] === first && !NON_SURNAME.has(toks[1]!) && hasVowel(toks[1]!)) {
+    return `${title(first)} ${title(toks[1]!)}`;
+  }
+  return null;
 }
 
 function unquote(s: string): string {
@@ -87,14 +134,19 @@ function parseOwnerCsv(csv: string): { manager: string | null; rows: { name: str
   return { manager, rows };
 }
 
-export async function assignOwnersFromCsv(csv: string, opts: { dryRun?: boolean; overwrite?: boolean } = {}): Promise<OwnerCsvResult> {
+export async function assignOwnersFromCsv(
+  csv: string,
+  opts: { dryRun?: boolean; overwrite?: boolean; applyNames?: boolean } = {},
+): Promise<OwnerCsvResult> {
   const dryRun = opts.dryRun ?? false;
   const overwrite = opts.overwrite ?? false;
+  const applyNames = opts.applyNames ?? false;
 
   const { manager, rows } = parseOwnerCsv(csv);
   const r: OwnerCsvResult = {
     manager, brokerName: null, unmatchedManager: false, rows: rows.length,
     withEmail: 0, blankEmail: 0, matched: 0, notFound: 0, alreadySame: 0, divergent: 0, assigned: 0,
+    nameSuggestions: [], namesApplied: 0,
   };
   if (!manager) throw badRequest('Não encontrei o responsável no arquivo (a linha antes de "Nome;Email").');
   if (rows.length === 0) throw badRequest('Não encontrei linhas de contato no arquivo.');
@@ -108,37 +160,59 @@ export async function assignOwnersFromCsv(csv: string, opts: { dryRun?: boolean;
   r.brokerName = crmUsers.find((u) => u.id === brokerId)?.name ?? null;
 
   // Índice e-mail -> lead (primeiro vence).
-  const leadRows = await db.select({ id: leads.id, email: leads.email, brokerId: leads.brokerId }).from(leads);
-  const byEmail = new Map<string, { id: string; brokerId: string | null }>();
+  const leadRows = await db.select({ id: leads.id, name: leads.name, email: leads.email, brokerId: leads.brokerId }).from(leads);
+  const byEmail = new Map<string, { id: string; name: string; brokerId: string | null }>();
   for (const l of leadRows) {
-    if (l.email && !byEmail.has(l.email)) byEmail.set(l.email, { id: l.id, brokerId: l.brokerId });
+    if (l.email && !byEmail.has(l.email)) byEmail.set(l.email, { id: l.id, name: l.name, brokerId: l.brokerId });
   }
 
   const toAssign: string[] = [];
+  const nameFix = new Map<string, { leadId: string; oldName: string; newName: string }>();
   for (const row of rows) {
     if (row.emails.length === 0) { r.blankEmail++; continue; }
     r.withEmail++;
-    let lead: { id: string; brokerId: string | null } | undefined;
+    let lead: { id: string; name: string; brokerId: string | null } | undefined;
+    let matchedEmail = '';
     for (const e of row.emails) {
       const hit = byEmail.get(e);
-      if (hit) { lead = hit; break; }
+      if (hit) { lead = hit; matchedEmail = e; break; }
     }
     if (!lead) { r.notFound++; continue; }
     r.matched++;
-    if (lead.brokerId === brokerId) { r.alreadySame++; continue; }
-    if (lead.brokerId && !overwrite) { r.divergent++; continue; }
-    toAssign.push(lead.id);
-  }
 
-  if (!dryRun && toAssign.length > 0) {
-    await db.transaction(async (tx) => {
-      for (const id of toAssign) {
-        await tx.update(leads).set({ brokerId, updatedAt: new Date() }).where(eq(leads.id, id));
-        await logEvent(tx, id, 'lead.assigned', { brokerId, brokerName: r.brokerName, via: 'imobzi-csv' });
+    // Atribuição de dono.
+    if (lead.brokerId === brokerId) r.alreadySame++;
+    else if (lead.brokerId && !overwrite) r.divergent++;
+    else toAssign.push(lead.id);
+
+    // Correção de nome (alta confiança), independente do dono.
+    if (!nameFix.has(lead.id)) {
+      const newName = suggestName(lead.name, matchedEmail);
+      if (newName && newName.toLowerCase() !== lead.name.trim().toLowerCase()) {
+        nameFix.set(lead.id, { leadId: lead.id, oldName: lead.name, newName });
       }
-    });
-    for (const id of toAssign) bus.publish({ type: 'lead.updated', leadId: id, brokerId });
+    }
   }
-  r.assigned = toAssign.length;
+  r.nameSuggestions = [...nameFix.values()];
+
+  if (!dryRun) {
+    const applyNameList = applyNames ? r.nameSuggestions : [];
+    if (toAssign.length > 0 || applyNameList.length > 0) {
+      await db.transaction(async (tx) => {
+        for (const id of toAssign) {
+          await tx.update(leads).set({ brokerId, updatedAt: new Date() }).where(eq(leads.id, id));
+          await logEvent(tx, id, 'lead.assigned', { brokerId, brokerName: r.brokerName, via: 'imobzi-csv' });
+        }
+        for (const s of applyNameList) {
+          await tx.update(leads).set({ name: s.newName, updatedAt: new Date() }).where(eq(leads.id, s.leadId));
+          await logEvent(tx, s.leadId, 'lead.renamed', { from: s.oldName, to: s.newName, via: 'imobzi-csv' });
+        }
+      });
+      for (const id of toAssign) bus.publish({ type: 'lead.updated', leadId: id, brokerId });
+      for (const s of applyNameList) bus.publish({ type: 'lead.updated', leadId: s.leadId, brokerId: null });
+    }
+    r.assigned = toAssign.length;
+    r.namesApplied = applyNameList.length;
+  }
   return r;
 }

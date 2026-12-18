@@ -9,6 +9,7 @@ export type EventType =
   | 'lead.promoted'
   | 'lead.updated'
   | 'lead.enriched'
+  | 'lead.renamed'
   | 'cadence.scheduled'
   | 'cadence.sent'
   | 'cadence.simulated'

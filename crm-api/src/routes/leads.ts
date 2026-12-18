@@ -129,8 +129,8 @@ export default async function leadRoutes(app: FastifyInstance) {
    * quem já tem outro corretor.
    */
   app.post('/leads/assign-owners', { preHandler: app.requireManager }, async (req) => {
-    const b = z.object({ csv: z.string().min(1), dryRun: z.boolean().optional(), overwrite: z.boolean().optional() }).parse(req.body);
-    return assignOwnersFromCsv(b.csv, { dryRun: b.dryRun, overwrite: b.overwrite });
+    const b = z.object({ csv: z.string().min(1), dryRun: z.boolean().optional(), overwrite: z.boolean().optional(), applyNames: z.boolean().optional() }).parse(req.body);
+    return assignOwnersFromCsv(b.csv, { dryRun: b.dryRun, overwrite: b.overwrite, applyNames: b.applyNames });
   });
 
   /** Kanban: lista leads visíveis ao usuário (o front agrupa por etapa). */
