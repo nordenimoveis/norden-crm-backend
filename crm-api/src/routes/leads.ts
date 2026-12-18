@@ -10,6 +10,7 @@ import { cancelPendingSteps, firstStepTime, scheduleStep } from '../services/cad
 import { cancelPendingTasks } from '../services/tasks.js';
 import { chatwoot } from '../services/chatwoot.js';
 import { ingestLead } from '../services/leads.js';
+import { assignOwnersFromCsv } from '../services/owner-csv.js';
 import { assertActiveLossReason } from '../services/loss-reasons.js';
 import { STAGE_ROLE, assertStageKey, stageKeyByRole } from '../services/pipeline.js';
 import { pickNextBroker } from '../services/roleta.js';
@@ -121,6 +122,16 @@ async function loadLeadFor(req: { user: import('../services/access.js').AuthUser
 
 export default async function leadRoutes(app: FastifyInstance) {
   app.addHook('preHandler', app.authenticate);
+
+  /**
+   * Atribui donos a partir da exportação "Gerenciado por" do Imobzi (só gestor).
+   * Casa por e-mail e preenche o corretor; dryRun só simula. overwrite realinha
+   * quem já tem outro corretor.
+   */
+  app.post('/leads/assign-owners', { preHandler: app.requireManager }, async (req) => {
+    const b = z.object({ csv: z.string().min(1), dryRun: z.boolean().optional(), overwrite: z.boolean().optional() }).parse(req.body);
+    return assignOwnersFromCsv(b.csv, { dryRun: b.dryRun, overwrite: b.overwrite });
+  });
 
   /** Kanban: lista leads visíveis ao usuário (o front agrupa por etapa). */
   app.get('/leads', async (req) => {
