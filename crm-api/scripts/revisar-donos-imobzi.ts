@@ -1,91 +1,98 @@
 import { env } from '../src/config.js';
 import { db, closeDb } from '../src/db/client.js';
-import { users } from '../src/db/schema.js';
+import { leads, users } from '../src/db/schema.js';
+import { dealContactPhone, dealOwnerEmail, fetchImobziDeals } from '../src/lib/imobzi-api.js';
+import { normalizePhone, phoneKey as toPhoneKey } from '../src/lib/phone.js';
+import { buildBrokerMatcher } from '../src/services/broker-match.js';
 
 /**
- * REVISÃO (só leitura) do DONO/responsável dos CONTATOS do Imobzi — para descobrir
- * em qual campo o Imobzi guarda o corretor do contato (não só do negócio) e conferir
- * o de-para com os usuários do CRM. Não grava nada.
+ * REVISÃO (só leitura) dos DONOS: cruza os leads sem corretor do CRM com os
+ * NEGÓCIOS do Imobzi para medir quantos dá para recuperar o responsável
+ * (de-para por e-mail, nome completo ou 1º nome único). Não grava nada.
  *
  * Uso (dentro do contêiner da API):
  *   docker compose exec crm-api node dist/scripts/revisar-donos-imobzi.js
  */
-
-const OWNER_RE = /owner|broker|agent|user|respons|corretor|account|executive|dono|realtor|consultor|agente|manage|manager|managed|gerent|gerenc|gestor/i;
-
-async function get(path: string): Promise<unknown> {
-  const { IMOBZI_API_BASE_URL, IMOBZI_API_SECRET } = env();
-  const url = `${IMOBZI_API_BASE_URL.replace(/\/$/, '')}${path}`;
-  const res = await fetch(url, { headers: { 'X-Imobzi-Secret': IMOBZI_API_SECRET }, signal: AbortSignal.timeout(60_000) });
-  if (!res.ok) throw new Error(`Imobzi ${path} respondeu ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`);
-  return res.json();
-}
-
-function keysOf(objs: Record<string, unknown>[]): string[] {
-  const s = new Set<string>();
-  for (const o of objs) for (const k of Object.keys(o ?? {})) s.add(k);
-  return [...s].sort();
-}
-
 async function main(): Promise<void> {
   if (!env().IMOBZI_API_SECRET) {
     console.error('Defina IMOBZI_API_SECRET no .env e reinicie a API.');
     process.exit(1);
   }
 
-  // 1) Contatos: campos presentes e candidatos a "dono".
-  const list = (await get('/v1/contacts')) as { contacts?: Record<string, unknown>[] };
-  const contacts = list.contacts ?? [];
-  console.log(`== Contatos nesta página: ${contacts.length} ==`);
-  console.log('Campos da LISTA de contatos:');
-  console.log('  ' + (keysOf(contacts).join(', ') || '(nenhum)'));
+  const crmUsers = await db.select({ id: users.id, name: users.name, email: users.email }).from(users);
+  const matchBroker = buildBrokerMatcher(crmUsers);
+  const nameById = new Map(crmUsers.map((u) => [u.id, u.name]));
+  console.log('== Usuários do CRM ==');
+  crmUsers.forEach((u) => console.log(`  ${u.name} <${u.email}>`));
 
-  const ownerKeys = keysOf(contacts).filter((k) => OWNER_RE.test(k));
-  console.log('\nCampos candidatos a DONO/responsável no contato:');
-  console.log('  ' + (ownerKeys.length ? ownerKeys.join(', ') : '(nenhum na LISTA — talvez só no detalhe /v1/contact/{id})'));
+  // Base de leads.
+  const all = await db.select({ id: leads.id, phoneKey: leads.phoneKey, brokerId: leads.brokerId, source: leads.source }).from(leads);
+  const baseAntiga = all.filter((l) => l.source === 'BASE_ANTIGA').length;
+  const orphans = all.filter((l) => !l.brokerId);
+  const orphanKeys = new Set(orphans.map((o) => o.phoneKey).filter(Boolean) as string[]);
+  const orphansWithPhone = orphanKeys.size;
+  console.log('\n== Base de leads ==');
+  console.log(`  total: ${all.length} · Base Antiga: ${baseAntiga} · sem dono: ${orphans.length} (com telefone: ${orphansWithPhone})`);
 
-  for (const k of ownerKeys) {
-    const vals = new Set(
-      contacts.map((c) => JSON.stringify(c[k])).filter((v) => v && v !== 'null' && v !== '""' && v !== '{}'),
-    );
-    console.log(`\n-- valores distintos de "${k}" (até 20) --`);
-    [...vals].slice(0, 20).forEach((v) => console.log('  ' + v));
-  }
+  // Varre os negócios.
+  const respCount = new Map<string, number>(); // "nome <email>" -> nº de negócios
+  const respMap = new Map<string, string | null>(); // "nome <email>" -> corretor do CRM (ou null)
+  const matchedOrphan = new Set<string>(); // phoneKeys de órfãos que casaram com um negócio
+  const orphanOwner = new Map<string, string>(); // phoneKey do órfão -> corretor que ele receberia
 
-  console.log('\n== 1º contato (cru) ==');
-  console.log(JSON.stringify(contacts[0] ?? {}, null, 2).slice(0, 3000));
-
-  // 2) Detalhe de um contato — testa várias rotas até achar a que responde,
-  //    e mostra se ela traz o "Gerenciado por" (gerente/manager).
-  const first = contacts[0] ?? {};
-  const contactId = first.contact_id != null ? String(first.contact_id) : null;
-  const code = first.code != null ? String(first.code) : null;
-  const candidates: string[] = [];
-  if (code) candidates.push(`/v1/contact/${encodeURIComponent(code)}`, `/v1/contacts/${encodeURIComponent(code)}`, `/v1/contact?code=${encodeURIComponent(code)}`);
-  if (contactId) candidates.push(`/v1/contacts/${encodeURIComponent(contactId)}`, `/v1/contact?contact_id=${encodeURIComponent(contactId)}`, `/v1/contact/${encodeURIComponent(contactId)}`);
-
-  console.log('\n== Testando rotas de DETALHE do contato ==');
-  for (const path of candidates) {
-    try {
-      const det = (await get(path)) as Record<string, unknown>;
-      const detKeys = Object.keys(det ?? {});
-      const detOwner = detKeys.filter((k) => OWNER_RE.test(k));
-      console.log(`\n✓ OK  ${path}`);
-      console.log('  Campos: ' + detKeys.join(', '));
-      console.log('  Campos de dono: ' + (detOwner.length ? detOwner.join(', ') : '(nenhum pelo nome)'));
-      detOwner.forEach((k) => console.log(`    ${k} = ${JSON.stringify(det[k])}`));
-      // Mostra o detalhe cru (pode conter o gerente com outro nome de campo).
-      console.log('  Detalhe (cru, 2500): ' + JSON.stringify(det, null, 2).slice(0, 2500));
-      break; // achou uma rota que responde; para por aqui
-    } catch (e) {
-      console.log(`✗ ${path} -> ${String(e).slice(0, 120)}`);
+  let totalDeals = 0;
+  let withResp = 0;
+  let noResp = 0;
+  let cursor: string | null = null;
+  for (let g = 0; g < 1000; g++) {
+    const page = await fetchImobziDeals(cursor);
+    for (const d of page.deals) {
+      totalDeals++;
+      const email = dealOwnerEmail(d);
+      const name = d.user?.name ?? null;
+      if (!email && !name) {
+        noResp++;
+      } else {
+        withResp++;
+        const label = `${(name ?? '').trim()} <${email ?? ''}>`;
+        respCount.set(label, (respCount.get(label) ?? 0) + 1);
+        if (!respMap.has(label)) {
+          const uid = matchBroker(name, email);
+          respMap.set(label, uid ? nameById.get(uid) ?? uid : null);
+        }
+      }
+      const pkey = toPhoneKey(normalizePhone(dealContactPhone(d)));
+      if (pkey && orphanKeys.has(pkey)) {
+        matchedOrphan.add(pkey);
+        if (!orphanOwner.has(pkey)) {
+          const uid = matchBroker(name, email);
+          if (uid) orphanOwner.set(pkey, nameById.get(uid) ?? uid);
+        }
+      }
     }
+    cursor = page.cursor;
+    if (!cursor) break;
   }
 
-  // 3) Usuários do CRM (alvo do de-para).
-  const crm = await db.select({ name: users.name, email: users.email }).from(users);
-  console.log('\n== Usuários do CRM (name <email>) ==');
-  crm.forEach((u) => console.log(`  ${u.name}  <${u.email}>`));
+  console.log('\n== Negócios do Imobzi ==');
+  console.log(`  total: ${totalDeals} · com responsável: ${withResp} · sem responsável: ${noResp}`);
+
+  console.log('\n-- Responsáveis distintos nos negócios (→ corretor no CRM) --');
+  [...respCount.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([label, n]) => {
+      const mapped = respMap.get(label);
+      console.log(`  ${String(n).padStart(4)}x  ${label}  →  ${mapped ?? '❌ SEM correspondência no CRM'}`);
+    });
+
+  console.log('\n== Recuperação dos leads SEM DONO via negócios ==');
+  console.log(`  órfãos com telefone: ${orphansWithPhone}`);
+  console.log(`  casam com algum negócio: ${matchedOrphan.size}`);
+  console.log(`  → desses, receberiam corretor: ${orphanOwner.size}`);
+  const dist = new Map<string, number>();
+  for (const n of orphanOwner.values()) dist.set(n, (dist.get(n) ?? 0) + 1);
+  [...dist.entries()].sort((a, b) => b[1] - a[1]).forEach(([n, c]) => console.log(`      ${c} → ${n}`));
+  console.log(`  órfãos SEM negócio (não dá para recuperar por aqui): ${orphansWithPhone - matchedOrphan.size}`);
 }
 
 await main();

@@ -18,6 +18,7 @@ import {
   isOwner,
   type ImobziDeal,
 } from '../lib/imobzi-api.js';
+import { buildBrokerMatcher } from './broker-match.js';
 import { ingestLead } from './leads.js';
 
 /** Tag aplicada aos contatos que são proprietários/locadores. */
@@ -169,11 +170,9 @@ export async function importImobziDeals(opts: { max?: number; dryRun?: boolean }
   const dryRun = opts.dryRun ?? false;
   const r: ImobziDealsImportResult = { pages: 0, scanned: 0, semContato: 0, created: 0, matched: 0, enriched: 0, withBroker: 0, errors: 0, done: false };
 
-  // De-para e-mail do responsável → corretor do CRM (uma vez só).
-  const brokerByEmail = new Map<string, string>();
-  for (const u of await db.select({ id: users.id, email: users.email }).from(users)) {
-    if (u.email) brokerByEmail.set(u.email.trim().toLowerCase(), u.id);
-  }
+  // De-para do responsável → corretor do CRM (e-mail, nome completo ou 1º nome único).
+  const crmUsers = await db.select({ id: users.id, name: users.name, email: users.email }).from(users);
+  const matchBroker = buildBrokerMatcher(crmUsers);
 
   let cursor: string | null = null;
   for (let guard = 0; guard < 1000; guard++) {
@@ -195,8 +194,7 @@ export async function importImobziDeals(opts: { max?: number; dryRun?: boolean }
       const empreendimento = dealEmpreendimento(d.title);
       const valor = dealValueReais(d);
       const convertedAt = dealConvertedAt(d);
-      const brokerEmail = dealOwnerEmail(d);
-      const brokerId = brokerEmail ? brokerByEmail.get(brokerEmail) ?? null : null;
+      const brokerId = matchBroker(d.user?.name, dealOwnerEmail(d));
       const contactCode = d.contact?.code != null ? String(d.contact.code) : d.code != null ? String(d.code) : null;
 
       try {

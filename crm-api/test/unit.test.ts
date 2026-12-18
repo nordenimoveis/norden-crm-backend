@@ -8,6 +8,7 @@ import { mapImobziPayload } from '../src/lib/imobzi.js';
 import { cleanFormName } from '../src/lib/meta-leads.js';
 import { mapBodyVariables } from '../src/lib/meta-templates.js';
 import { contactName, contactPhone, contactEmail, isOwner, dealEmpreendimento, dealValueReais, dealConvertedAt } from '../src/lib/imobzi-api.js';
+import { buildBrokerMatcher } from '../src/services/broker-match.js';
 import { REENGAGE_VARIANTS, reengagePreview } from '../src/services/reengage.js';
 import { interestFromReferral, parseCtwaText, readReferral } from '../src/lib/ctwa.js';
 
@@ -107,6 +108,21 @@ test('negócio do Imobzi: imóvel, valor e data', () => {
   // Data de conversão: ISO → Date; vazio → null.
   assert.equal(dealConvertedAt({ created_at: '2026-11-10T14:47:48.386234Z' })?.getUTCFullYear(), 2026);
   assert.equal(dealConvertedAt({ created_at: null }), null);
+});
+
+test('de-para de corretor (e-mail, nome completo, 1º nome único)', () => {
+  const m = buildBrokerMatcher([
+    { id: 't', name: 'Terence Plentz', email: 'imoveisnorden@gmail.com' },
+    { id: 'c', name: 'Carolina Sansone', email: 'carolina@nordenimoveis.com.br' },
+  ]);
+  // E-mail casa mesmo com o nome diferente ("Terence Alan" no Imobzi × "Terence Plentz").
+  assert.equal(m('Terence Alan', 'imoveisnorden@gmail.com'), 't');
+  // 1º nome único casa quando o e-mail diverge.
+  assert.equal(m('Carolina Imobzi', 'carol@outro.com'), 'c');
+  // Só o 1º nome, sem e-mail.
+  assert.equal(m('Terence Alan', null), 't');
+  // Sem correspondência.
+  assert.equal(m('Fulano Beltrano', 'x@y.com'), null);
 });
 
 test('mapeamento tolerante do Imobzi', () => {

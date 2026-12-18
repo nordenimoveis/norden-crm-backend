@@ -12,6 +12,7 @@ import {
   type ImobziDeal,
 } from '../lib/imobzi-api.js';
 import { normalizePhone, phoneKey as toPhoneKey } from '../lib/phone.js';
+import { buildBrokerMatcher } from './broker-match.js';
 import { logEvent } from './timeline.js';
 
 export interface OwnerSyncChange {
@@ -110,9 +111,9 @@ export async function syncImobziOwners(
     reassignments: [], divergences: [], unmatchedOwners: [],
   };
 
-  // De-para: e-mail (minúsculas) -> usuário do CRM.
+  // De-para: e-mail, nome completo ou 1º nome único -> usuário do CRM.
   const crmUsers = await db.select({ id: users.id, name: users.name, email: users.email }).from(users);
-  const byEmail = new Map(crmUsers.map((u) => [u.email.trim().toLowerCase(), u]));
+  const matchBroker = buildBrokerMatcher(crmUsers);
   const nameById = new Map(crmUsers.map((u) => [u.id, u.name]));
   const unmatched = new Set<string>();
 
@@ -130,19 +131,21 @@ export async function syncImobziOwners(
 
       try {
         const ownerEmail = dealOwnerEmail(deal);
-        if (!ownerEmail) { r.noOwner++; continue; }
-        const broker = byEmail.get(ownerEmail);
-        if (!broker) { r.noUser++; unmatched.add(ownerEmail); continue; }
+        const ownerName = deal.user?.name ?? null;
+        if (!ownerEmail && !ownerName) { r.noOwner++; continue; }
+        const brokerId = matchBroker(ownerName, ownerEmail);
+        if (!brokerId) { r.noUser++; unmatched.add(`${(ownerName ?? '').trim()} <${ownerEmail ?? ''}>`); continue; }
+        const brokerName = nameById.get(brokerId) ?? '';
         const lead = await findLead(deal);
         if (!lead) { r.noLead++; continue; }
 
         const ts = dealTimestamp(deal);
         const prev = chosen.get(lead.id);
         if (!prev) {
-          chosen.set(lead.id, { lead, brokerId: broker.id, brokerName: broker.name, ts, deals: 1 });
+          chosen.set(lead.id, { lead, brokerId, brokerName, ts, deals: 1 });
         } else {
           prev.deals += 1;
-          if (ts >= prev.ts) { prev.brokerId = broker.id; prev.brokerName = broker.name; prev.ts = ts; }
+          if (ts >= prev.ts) { prev.brokerId = brokerId; prev.brokerName = brokerName; prev.ts = ts; }
         }
       } catch {
         r.errors++;
