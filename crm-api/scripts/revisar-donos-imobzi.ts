@@ -11,7 +11,7 @@ import { users } from '../src/db/schema.js';
  *   docker compose exec crm-api node dist/scripts/revisar-donos-imobzi.js
  */
 
-const OWNER_RE = /owner|broker|agent|user|respons|corretor|account|executive|dono|realtor|consultor|agente/i;
+const OWNER_RE = /owner|broker|agent|user|respons|corretor|account|executive|dono|realtor|consultor|agente|manage|manager|managed|gerent|gerenc|gestor/i;
 
 async function get(path: string): Promise<unknown> {
   const { IMOBZI_API_BASE_URL, IMOBZI_API_SECRET } = env();
