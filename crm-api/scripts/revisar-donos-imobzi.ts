@@ -55,20 +55,30 @@ async function main(): Promise<void> {
   console.log('\n== 1º contato (cru) ==');
   console.log(JSON.stringify(contacts[0] ?? {}, null, 2).slice(0, 3000));
 
-  // 2) Detalhe de um contato (às vezes o dono só vem aqui).
+  // 2) Detalhe de um contato — testa várias rotas até achar a que responde,
+  //    e mostra se ela traz o "Gerenciado por" (gerente/manager).
   const first = contacts[0] ?? {};
-  const id = (first.contact_id ?? first.code) as string | number | undefined;
-  if (id != null) {
+  const contactId = first.contact_id != null ? String(first.contact_id) : null;
+  const code = first.code != null ? String(first.code) : null;
+  const candidates: string[] = [];
+  if (code) candidates.push(`/v1/contact/${encodeURIComponent(code)}`, `/v1/contacts/${encodeURIComponent(code)}`, `/v1/contact?code=${encodeURIComponent(code)}`);
+  if (contactId) candidates.push(`/v1/contacts/${encodeURIComponent(contactId)}`, `/v1/contact?contact_id=${encodeURIComponent(contactId)}`, `/v1/contact/${encodeURIComponent(contactId)}`);
+
+  console.log('\n== Testando rotas de DETALHE do contato ==');
+  for (const path of candidates) {
     try {
-      const det = (await get(`/v1/contact/${encodeURIComponent(String(id))}`)) as Record<string, unknown>;
+      const det = (await get(path)) as Record<string, unknown>;
       const detKeys = Object.keys(det ?? {});
-      console.log('\n== DETALHE do 1º contato (/v1/contact/' + id + ') ==');
-      console.log('Campos: ' + detKeys.join(', '));
       const detOwner = detKeys.filter((k) => OWNER_RE.test(k));
-      console.log('Campos de dono no detalhe:');
-      detOwner.forEach((k) => console.log(`  ${k} = ${JSON.stringify(det[k])}`));
+      console.log(`\n✓ OK  ${path}`);
+      console.log('  Campos: ' + detKeys.join(', '));
+      console.log('  Campos de dono: ' + (detOwner.length ? detOwner.join(', ') : '(nenhum pelo nome)'));
+      detOwner.forEach((k) => console.log(`    ${k} = ${JSON.stringify(det[k])}`));
+      // Mostra o detalhe cru (pode conter o gerente com outro nome de campo).
+      console.log('  Detalhe (cru, 2500): ' + JSON.stringify(det, null, 2).slice(0, 2500));
+      break; // achou uma rota que responde; para por aqui
     } catch (e) {
-      console.log('\n(Não consegui o detalhe do contato: ' + String(e) + ')');
+      console.log(`✗ ${path} -> ${String(e).slice(0, 120)}`);
     }
   }
 
