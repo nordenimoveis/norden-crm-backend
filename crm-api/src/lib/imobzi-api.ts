@@ -23,6 +23,8 @@ export interface ImobziContact {
   contact_type?: string | null;
   media_source?: string | null;
   tags?: string[] | null;
+  /** Data de criação do contato no Imobzi (ISO) — vira a data de conversão do lead. */
+  created_at?: string | null;
 }
 
 export interface ImobziContactsPage {
@@ -131,6 +133,8 @@ export interface ImobziDeal {
   stage_date?: string | null;
   /** Data de criação do negócio (ISO). Fallback para a escolha do mais recente. */
   created_at?: string | null;
+  /** Valor do negócio (em reais, número puro — ex.: 1040000). */
+  value?: number | string | null;
   contact?: ImobziDealContact | null;
   /** Responsável atual do negócio no Imobzi. */
   user?: ImobziDealUser | null;
@@ -180,4 +184,41 @@ export function dealContactEmail(d: ImobziDeal): string | null {
 export function dealTimestamp(d: ImobziDeal): number {
   const t = Date.parse(d.stage_date || '') || Date.parse(d.created_at || '');
   return Number.isNaN(t) ? 0 : t;
+}
+
+/** Converte uma string ISO em Date, ou null se vazia/inválida. */
+export function parseImobziDate(iso?: string | null): Date | null {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  return Number.isNaN(t) ? null : new Date(t);
+}
+
+/** Data de conversão do negócio (quando foi criado no Imobzi). */
+export function dealConvertedAt(d: ImobziDeal): Date | null {
+  return parseImobziDate(d.created_at);
+}
+
+/** Data de conversão do contato (quando entrou no Imobzi). */
+export function contactConvertedAt(c: ImobziContact): Date | null {
+  return parseImobziDate(c.created_at);
+}
+
+/** Valor do negócio em reais (inteiro), ou null. */
+export function dealValueReais(d: ImobziDeal): number | null {
+  const raw = typeof d.value === 'string' ? Number(d.value) : d.value;
+  if (raw == null || Number.isNaN(raw) || raw <= 0) return null;
+  return Math.round(raw);
+}
+
+/**
+ * Empreendimento/imóvel a partir do título do negócio. No Imobzi o título costuma
+ * vir como "Nome do cliente - Empreendimento" (ex.: "Rozany - Vox Jurerê").
+ * Pegamos o trecho após o último " - "; sem o separador, usamos o título inteiro.
+ */
+export function dealEmpreendimento(title?: string | null): string | null {
+  const t = (title || '').trim();
+  if (!t) return null;
+  const parts = t.split(/\s+-\s+/);
+  const last = parts.length > 1 ? parts[parts.length - 1] : t;
+  return last.trim() || null;
 }

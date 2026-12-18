@@ -7,7 +7,7 @@ import { buildContext, renderTemplate } from '../src/lib/template.js';
 import { mapImobziPayload } from '../src/lib/imobzi.js';
 import { cleanFormName } from '../src/lib/meta-leads.js';
 import { mapBodyVariables } from '../src/lib/meta-templates.js';
-import { contactName, contactPhone, contactEmail, isOwner } from '../src/lib/imobzi-api.js';
+import { contactName, contactPhone, contactEmail, isOwner, dealEmpreendimento, dealValueReais, dealConvertedAt } from '../src/lib/imobzi-api.js';
 import { REENGAGE_VARIANTS, reengagePreview } from '../src/services/reengage.js';
 import { interestFromReferral, parseCtwaText, readReferral } from '../src/lib/ctwa.js';
 
@@ -87,6 +87,26 @@ test('mapeamento de contato do Imobzi (API)', () => {
     contactPhone({ phones: [{ number_plain: '4833334444', type: 'phone' }, { number_plain: '48999990000', type: 'mobile' }] }),
     '48999990000',
   );
+});
+
+test('negócio do Imobzi: imóvel, valor e data', () => {
+  // "Cliente - Empreendimento" → pega o trecho após o último " - ".
+  assert.equal(dealEmpreendimento('Rozany - Vox Jurerê'), 'Vox Jurerê');
+  assert.equal(dealEmpreendimento('Cliente - Edifício X - Cobertura 1201'), 'Cobertura 1201');
+  // Sem separador: usa o título inteiro.
+  assert.equal(dealEmpreendimento('Apartamento Jurerê'), 'Apartamento Jurerê');
+  assert.equal(dealEmpreendimento(''), null);
+  assert.equal(dealEmpreendimento(null), null);
+
+  // Valor: número puro em reais; ignora zero/negativo/vazio; aceita string.
+  assert.equal(dealValueReais({ value: 1040000 }), 1040000);
+  assert.equal(dealValueReais({ value: '850000' }), 850000);
+  assert.equal(dealValueReais({ value: 0 }), null);
+  assert.equal(dealValueReais({ value: null }), null);
+
+  // Data de conversão: ISO → Date; vazio → null.
+  assert.equal(dealConvertedAt({ created_at: '2026-11-10T14:47:48.386234Z' })?.getUTCFullYear(), 2026);
+  assert.equal(dealConvertedAt({ created_at: null }), null);
 });
 
 test('mapeamento tolerante do Imobzi', () => {

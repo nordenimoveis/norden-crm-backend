@@ -39,4 +39,65 @@ export default async function reportRoutes(app: FastifyInstance) {
 
     return { periodDays: days, byStage, bySource, byBroker, byTemperature, cadence };
   });
+
+  /**
+   * Relatório por ORIGEM — inclui a Base Antiga do Imobzi (ao contrário do summary).
+   * Agrupa pela origem real (campaign quando houver, senão a source), usando a
+   * DATA DE CONVERSÃO (converted_at) e caindo para created_at quando vazia.
+   * Base para a visualização "cores por origem".
+   */
+  app.get('/reports/by-origin', async (req) => {
+    const { days } = z.object({ days: z.coerce.number().int().min(1).max(3650).default(365) }).parse(req.query);
+    const since = new Date(Date.now() - days * 86_400_000);
+
+    // Data efetiva = conversão (Imobzi) ou criação. Origem = campaign ?? source.
+    const effDate = sql`coalesce(${leads.convertedAt}, ${leads.createdAt})`;
+    const origin = sql<string>`coalesce(nullif(trim(${leads.campaign}), ''), ${leads.source}::text)`;
+    const month = sql<string>`to_char(coalesce(${leads.convertedAt}, ${leads.createdAt}), 'YYYY-MM')`;
+    const empreendimento = sql<string>`nullif(trim(${leads.interest}), '')`;
+    const within = gte(effDate, since);
+
+    const [byOrigin, monthly, byEmpreendimento] = await Promise.all([
+      db
+        .select({
+          origin,
+          total: count(),
+          withDeal: sql<number>`count(${leads.dealValue})::int`,
+          value: sql<string>`coalesce(sum(${leads.dealValue}), 0)::bigint`,
+          lastAt: sql<string | null>`max(coalesce(${leads.convertedAt}, ${leads.createdAt}))`,
+        })
+        .from(leads)
+        .where(within)
+        .groupBy(origin)
+        .orderBy(sql`count(*) desc`),
+      db
+        .select({ month, origin, total: count() })
+        .from(leads)
+        .where(within)
+        .groupBy(month, origin)
+        .orderBy(month),
+      db
+        .select({ name: empreendimento, total: count(), value: sql<string>`coalesce(sum(${leads.dealValue}), 0)::bigint` })
+        .from(leads)
+        .where(and(within, sql`nullif(trim(${leads.interest}), '') is not null`))
+        .groupBy(empreendimento)
+        .orderBy(sql`count(*) desc`)
+        .limit(20),
+    ]);
+
+    const origins = byOrigin.map((o) => ({ ...o, value: Number(o.value) }));
+    const totals = {
+      leads: origins.reduce((s, o) => s + o.total, 0),
+      origins: origins.length,
+      withDeal: origins.reduce((s, o) => s + o.withDeal, 0),
+      totalValue: origins.reduce((s, o) => s + o.value, 0),
+    };
+    return {
+      periodDays: days,
+      totals,
+      byOrigin: origins,
+      monthly: monthly.map((m) => ({ ...m })),
+      byEmpreendimento: byEmpreendimento.map((e) => ({ ...e, value: Number(e.value) })),
+    };
+  });
 }

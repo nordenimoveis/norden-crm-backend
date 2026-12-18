@@ -5,7 +5,7 @@ import { notFound } from '../lib/errors.js';
 import { applyAiResult } from '../services/ai.js';
 import { runDueSteps } from '../services/cadence.js';
 import { runDueCampaigns } from '../services/campaigns.js';
-import { importImobziContacts } from '../services/imobzi-import.js';
+import { importImobziContacts, importImobziDeals, importImobziFull } from '../services/imobzi-import.js';
 import { syncImobziOwners } from '../services/imobzi-owner-sync.js';
 import { assignOrphanResponders } from '../services/incoming.js';
 import { ingestLead } from '../services/leads.js';
@@ -78,6 +78,21 @@ export default async function internalRoutes(app: FastifyInstance) {
   app.post('/internal/imobzi/import', async (req) => {
     const b = z.object({ max: z.number().int().positive().optional(), dryRun: z.boolean().optional() }).parse(req.body ?? {});
     return importImobziContacts(b);
+  });
+
+  /**
+   * Importa os Negócios (deals) do Imobzi, enriquecendo os leads com imóvel,
+   * valor, data de conversão, responsável e etapa. dryRun só conta; max limita o lote.
+   */
+  app.post('/internal/imobzi/deals-import', async (req) => {
+    const b = z.object({ max: z.number().int().positive().optional(), dryRun: z.boolean().optional() }).parse(req.body ?? {});
+    return importImobziDeals(b);
+  });
+
+  /** Atualização completa: Contatos + Negócios, em sequência. dryRun só conta. */
+  app.post('/internal/imobzi/full-import', async (req) => {
+    const b = z.object({ dryRun: z.boolean().optional() }).parse(req.body ?? {});
+    return importImobziFull(b);
   });
 
   /**

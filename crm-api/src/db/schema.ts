@@ -180,6 +180,10 @@ export const leads = pgTable(
     aiUpdatedAt: timestamp('ai_updated_at', { withTimezone: true }),
     /** Última vez que a rotina de retomada gerou um rascunho para este lead (dedup semanal). */
     reengageDraftAt: timestamp('reengage_draft_at', { withTimezone: true }),
+    /** Data em que o lead entrou/converteu na origem (ex.: created_at do Imobzi). Usada no relatório por origem. */
+    convertedAt: timestamp('converted_at', { withTimezone: true }),
+    /** Valor do negócio associado (em reais), quando vindo de um negócio do Imobzi. */
+    dealValue: integer('deal_value'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
