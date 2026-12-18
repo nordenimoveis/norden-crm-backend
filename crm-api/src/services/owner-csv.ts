@@ -3,6 +3,7 @@ import { db } from '../db/client.js';
 import { leads, users } from '../db/schema.js';
 import { bus } from '../lib/events.js';
 import { badRequest } from '../lib/errors.js';
+import { normalizePhone, phoneKey as toPhoneKey } from '../lib/phone.js';
 import { buildBrokerMatcher } from './broker-match.js';
 import { logEvent } from './timeline.js';
 
@@ -32,7 +33,11 @@ export interface OwnerCsvResult {
   blankEmail: number;
   /** Casaram com um lead da base (por e-mail). */
   matched: number;
-  /** E-mails do arquivo que não existem na base. */
+  /** Casaram pelo NOME (nome único na base), quando o e-mail não bateu. */
+  matchedByName: number;
+  /** Linhas cujo nome aparece em VÁRIOS leads (ambíguo) e por isso não casaram. */
+  ambiguousName: number;
+  /** Não casaram por e-mail nem por nome único. */
   notFound: number;
   /** Já eram desse corretor. */
   alreadySame: number;
@@ -93,16 +98,26 @@ function unquote(s: string): string {
   return s.trim().replace(/^"([\s\S]*)"$/, '$1').trim();
 }
 
-/** Extrai o responsável e as linhas (nome + e-mails) do CSV exportado. */
-function parseOwnerCsv(csv: string): { manager: string | null; rows: { name: string; emails: string[] }[] } {
+/** Extrai o responsável e as linhas (nome, e-mails, telefones) do CSV exportado. */
+function parseOwnerCsv(csv: string): { manager: string | null; rows: { name: string; emails: string[]; phones: string[] }[] } {
   const lines = csv.split(/\r?\n/);
   const cells = (line: string) => line.split(';').map(unquote);
 
+  // Cabeçalho = linha com uma coluna "Nome" e uma de e-mail. As colunas podem
+  // vir em qualquer ordem e pode haver uma de telefone.
   let headerIdx = -1;
+  let nameIdx = 0;
+  let emailIdx = 1;
+  let phoneIdx = -1;
   for (let i = 0; i < lines.length; i++) {
     const c = cells(lines[i] ?? '');
-    if (c.length >= 2 && /^nome$/i.test(c[0] ?? '') && /e-?mail/i.test(c[1] ?? '')) {
+    const ni = c.findIndex((h) => /^nome/i.test(h));
+    const ei = c.findIndex((h) => /e-?mail/i.test(h));
+    if (ni >= 0 && ei >= 0) {
       headerIdx = i;
+      nameIdx = ni;
+      emailIdx = ei;
+      phoneIdx = c.findIndex((h) => /telefone|celular|phone|fone|whats/i.test(h));
       break;
     }
   }
@@ -119,17 +134,20 @@ function parseOwnerCsv(csv: string): { manager: string | null; rows: { name: str
     break;
   }
 
-  const rows: { name: string; emails: string[] }[] = [];
+  const rows: { name: string; emails: string[]; phones: string[] }[] = [];
   for (let i = headerIdx + 1; i < lines.length; i++) {
     const line = lines[i] ?? '';
     if (!line.trim()) continue;
     const c = cells(line);
-    const name = c[0] ?? '';
-    const emails = (c[1] ?? '')
+    const name = c[nameIdx] ?? '';
+    const emails = (c[emailIdx] ?? '')
       .split(',')
       .map((e) => e.trim().toLowerCase())
       .filter((e) => e.includes('@'));
-    rows.push({ name, emails });
+    const phones = phoneIdx >= 0
+      ? (c[phoneIdx] ?? '').split(/[,/]/).map((p) => p.trim()).filter((p) => /\d/.test(p))
+      : [];
+    rows.push({ name, emails, phones });
   }
   return { manager, rows };
 }
@@ -145,7 +163,8 @@ export async function assignOwnersFromCsv(
   const { manager, rows } = parseOwnerCsv(csv);
   const r: OwnerCsvResult = {
     manager, brokerName: null, unmatchedManager: false, rows: rows.length,
-    withEmail: 0, blankEmail: 0, matched: 0, notFound: 0, alreadySame: 0, divergent: 0, assigned: 0,
+    withEmail: 0, blankEmail: 0, matched: 0, matchedByName: 0, ambiguousName: 0,
+    notFound: 0, alreadySame: 0, divergent: 0, assigned: 0,
     nameSuggestions: [], namesApplied: 0,
   };
   if (!manager) throw badRequest('Não encontrei o responsável no arquivo (a linha antes de "Nome;Email").');
@@ -159,35 +178,64 @@ export async function assignOwnersFromCsv(
   }
   r.brokerName = crmUsers.find((u) => u.id === brokerId)?.name ?? null;
 
-  // Índice e-mail -> lead (primeiro vence).
-  const leadRows = await db.select({ id: leads.id, name: leads.name, email: leads.email, brokerId: leads.brokerId }).from(leads);
-  const byEmail = new Map<string, { id: string; name: string; brokerId: string | null }>();
+  // Índices: por e-mail, por telefone e por nome (para o fallback por nome único).
+  type LeadRow = { id: string; name: string; brokerId: string | null };
+  const leadRows = await db.select({ id: leads.id, name: leads.name, email: leads.email, phoneKey: leads.phoneKey, brokerId: leads.brokerId }).from(leads);
+  const leadById = new Map<string, LeadRow>();
+  const byEmail = new Map<string, string>();
+  const byPhoneKey = new Map<string, string>();
+  const nameIds = new Map<string, string[]>();
+  const nameKey = (s: string) => norm(s).replace(/\s+/g, ' ').trim();
   for (const l of leadRows) {
-    if (l.email && !byEmail.has(l.email)) byEmail.set(l.email, { id: l.id, name: l.name, brokerId: l.brokerId });
+    leadById.set(l.id, { id: l.id, name: l.name, brokerId: l.brokerId });
+    if (l.email && !byEmail.has(l.email)) byEmail.set(l.email, l.id);
+    if (l.phoneKey && !byPhoneKey.has(l.phoneKey)) byPhoneKey.set(l.phoneKey, l.id);
+    const nn = nameKey(l.name);
+    if (nn) {
+      const arr = nameIds.get(nn);
+      if (arr) arr.push(l.id);
+      else nameIds.set(nn, [l.id]);
+    }
   }
 
-  const toAssign: string[] = [];
+  const toAssign = new Set<string>();
   const nameFix = new Map<string, { leadId: string; oldName: string; newName: string }>();
   for (const row of rows) {
-    if (row.emails.length === 0) { r.blankEmail++; continue; }
-    r.withEmail++;
-    let lead: { id: string; name: string; brokerId: string | null } | undefined;
-    let matchedEmail = '';
-    for (const e of row.emails) {
-      const hit = byEmail.get(e);
-      if (hit) { lead = hit; matchedEmail = e; break; }
+    if (row.emails.length === 0) r.blankEmail++;
+    else r.withEmail++;
+
+    let leadId: string | undefined;
+    // 1) telefone (se o arquivo tiver a coluna).
+    for (const p of row.phones) {
+      const k = toPhoneKey(normalizePhone(p));
+      if (k && byPhoneKey.has(k)) { leadId = byPhoneKey.get(k); break; }
     }
-    if (!lead) { r.notFound++; continue; }
+    // 2) e-mail.
+    if (!leadId) {
+      for (const e of row.emails) {
+        if (byEmail.has(e)) { leadId = byEmail.get(e); break; }
+      }
+    }
+    // 3) nome único na base (trava de segurança: só se não houver colisão).
+    if (!leadId) {
+      const cand = nameIds.get(nameKey(row.name));
+      if (cand && cand.length === 1) { leadId = cand[0]; r.matchedByName++; }
+      else if (cand && cand.length > 1) { r.ambiguousName++; }
+    }
+    if (!leadId) { r.notFound++; continue; }
+
+    const lead = leadById.get(leadId)!;
     r.matched++;
 
     // Atribuição de dono.
     if (lead.brokerId === brokerId) r.alreadySame++;
     else if (lead.brokerId && !overwrite) r.divergent++;
-    else toAssign.push(lead.id);
+    else toAssign.add(lead.id);
 
-    // Correção de nome (alta confiança), independente do dono.
-    if (!nameFix.has(lead.id)) {
-      const newName = suggestName(lead.name, matchedEmail);
+    // Correção de nome (alta confiança): usa o e-mail da linha, se houver.
+    const emailForName = row.emails[0] ?? '';
+    if (emailForName && !nameFix.has(lead.id)) {
+      const newName = suggestName(lead.name, emailForName);
       if (newName && newName.toLowerCase() !== lead.name.trim().toLowerCase()) {
         nameFix.set(lead.id, { leadId: lead.id, oldName: lead.name, newName });
       }
@@ -197,7 +245,7 @@ export async function assignOwnersFromCsv(
 
   if (!dryRun) {
     const applyNameList = applyNames ? r.nameSuggestions : [];
-    if (toAssign.length > 0 || applyNameList.length > 0) {
+    if (toAssign.size > 0 || applyNameList.length > 0) {
       await db.transaction(async (tx) => {
         for (const id of toAssign) {
           await tx.update(leads).set({ brokerId, updatedAt: new Date() }).where(eq(leads.id, id));
@@ -211,7 +259,7 @@ export async function assignOwnersFromCsv(
       for (const id of toAssign) bus.publish({ type: 'lead.updated', leadId: id, brokerId });
       for (const s of applyNameList) bus.publish({ type: 'lead.updated', leadId: s.leadId, brokerId: null });
     }
-    r.assigned = toAssign.length;
+    r.assigned = toAssign.size;
     r.namesApplied = applyNameList.length;
   }
   return r;
