@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNotNull, lt, lte, ne, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, lt, lte, ne, notInArray, sql } from 'drizzle-orm';
 import { env } from '../config.js';
 import { db } from '../db/client.js';
 import {
@@ -178,7 +178,19 @@ export interface AudienceFilters {
   campaigns?: string[];
   brokerId?: string | null;
   includeOld?: boolean;
+  /** Período de ENTRADA (data de conversão; cai para criação). Datas 'YYYY-MM-DD'. */
+  convertedFrom?: string;
+  convertedTo?: string;
+  /** Pular quem já recebeu (ou está na fila d)este modelo (pelo nome do template). */
+  skipTemplateName?: string;
+  /** Teto de destinatários desta campanha (lote menor). */
+  limit?: number;
+  /** Ordem ao aplicar o teto: mais antigos (padrão) ou mais novos. */
+  order?: 'oldest' | 'newest';
 }
+
+/** Data efetiva de entrada do lead (conversão do Imobzi ou criação no CRM). */
+const effDate = sql`coalesce(${leads.convertedAt}, ${leads.createdAt})`;
 
 function audienceConditions(f: AudienceFilters) {
   const conds = [isNotNull(leads.phone)]; // WhatsApp exige telefone
@@ -189,6 +201,18 @@ function audienceConditions(f: AudienceFilters) {
   if (f.brokerId) conds.push(eq(leads.brokerId, f.brokerId));
   const wantsOld = f.includeOld || f.sources?.includes('BASE_ANTIGA');
   if (!wantsOld) conds.push(ne(leads.source, 'BASE_ANTIGA'));
+  // Período de entrada (string 'YYYY-MM-DD' com cast ::date — nada de Date no sql).
+  if (f.convertedFrom) conds.push(sql`coalesce(${leads.convertedAt}, ${leads.createdAt}) >= ${f.convertedFrom}::date`);
+  if (f.convertedTo) conds.push(sql`coalesce(${leads.convertedAt}, ${leads.createdAt}) < (${f.convertedTo}::date + interval '1 day')`);
+  // Pular quem já recebeu / está na fila deste modelo (por nome do template).
+  if (f.skipTemplateName) {
+    const sent = db
+      .select({ leadId: campaignRecipients.leadId })
+      .from(campaignRecipients)
+      .innerJoin(campaigns, eq(campaigns.id, campaignRecipients.campaignId))
+      .where(and(eq(campaigns.templateName, f.skipTemplateName), inArray(campaignRecipients.status, ['PENDENTE', 'PROCESSANDO', 'ENVIADO'])));
+    conds.push(notInArray(leads.id, sent));
+  }
   return and(...conds);
 }
 
@@ -311,10 +335,13 @@ export async function createCampaign(
     );
   }
 
-  const audience = await db
+  // Ordena por data de entrada para o teto pegar os mais antigos (ou mais novos).
+  const ordered = db
     .select({ id: leads.id })
     .from(leads)
-    .where(audienceConditions(input.filters));
+    .where(audienceConditions(input.filters))
+    .orderBy(input.filters.order === 'newest' ? desc(effDate) : asc(effDate));
+  const audience = input.filters.limit && input.filters.limit > 0 ? await ordered.limit(input.filters.limit) : await ordered;
   if (audience.length === 0) throw badRequest('Nenhum lead corresponde aos filtros (público vazio).');
 
   return db.transaction(async (tx) => {

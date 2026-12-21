@@ -10,6 +10,11 @@ const AudienceSchema = z.object({
   campaigns: z.array(z.string()).optional(),
   brokerId: z.string().uuid().nullish(),
   includeOld: z.boolean().optional(),
+  convertedFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  convertedTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  skipTemplateName: z.string().optional(),
+  limit: z.number().int().positive().max(100000).optional(),
+  order: z.enum(['oldest', 'newest']).optional(),
 });
 
 export default async function campaignRoutes(app: FastifyInstance) {
