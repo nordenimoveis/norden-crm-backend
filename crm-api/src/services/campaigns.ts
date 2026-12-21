@@ -15,7 +15,7 @@ import { badRequest, notFound, HttpError } from '../lib/errors.js';
 import { fetchApprovedTemplates } from '../lib/meta-templates.js';
 import { buildContext, renderTemplate } from '../lib/template.js';
 import { businessWindow } from './cadence.js';
-import { CAMPAIGN_SHELLS, buildShellCampaign, isCampaignShell } from './campaign-shells.js';
+import { CAMPAIGN_SHELLS, buildShellCampaign, shellByName } from './campaign-shells.js';
 import { chatwoot } from './chatwoot.js';
 import { brokerToken, ensureConversation, loadBroker } from './conversation.js';
 import { logEvent } from './timeline.js';
@@ -34,7 +34,7 @@ export function listTemplates(): Promise<WhatsappTemplate[]> {
  * e sincronizados (aparecem em whatsappTemplates, ativos).
  */
 export async function listCampaignShells(): Promise<
-  { name: string; label: string; buttons: string[]; templateId: string | null; available: boolean }[]
+  { name: string; label: string; buttons: string[]; image: boolean; templateId: string | null; available: boolean }[]
 > {
   const names = CAMPAIGN_SHELLS.map((s) => s.name);
   const rows = await db
@@ -48,6 +48,7 @@ export async function listCampaignShells(): Promise<
       name: s.name,
       label: s.label,
       buttons: s.buttons,
+      image: s.image,
       templateId: row?.id ?? null,
       available: Boolean(row?.active),
     };
@@ -317,17 +318,24 @@ export async function createCampaign(
   let headerFormat = template.headerFormat;
   let headerMediaUrl = template.headerMediaUrl;
 
-  if (isCampaignShell(template.name)) {
-    // Modelo coringa: a mensagem ({{2}}) e a imagem são por campanha.
+  const shellDef = shellByName(template.name);
+  if (shellDef) {
+    // Modelo coringa: a mensagem ({{2}}) é por campanha; a imagem só nos modelos com imagem.
     const message = (input.message ?? '').trim();
     if (!message) throw badRequest('Escreva a mensagem da campanha.');
-    const image = (input.imageUrl ?? '').trim();
-    if (!image) throw badRequest('Defina a imagem da campanha.');
     const built = buildShellCampaign(message);
     paramSources = built.paramSources;
     templatePreview = built.preview;
-    headerFormat = template.headerFormat ?? 'IMAGE';
-    headerMediaUrl = image;
+    if (shellDef.image) {
+      const image = (input.imageUrl ?? '').trim();
+      if (!image) throw badRequest('Defina a imagem da campanha.');
+      headerFormat = template.headerFormat ?? 'IMAGE';
+      headerMediaUrl = image;
+    } else {
+      // Modelo de texto puro: sem cabeçalho de mídia.
+      headerFormat = null;
+      headerMediaUrl = null;
+    }
   } else if (template.headerFormat && !template.headerMediaUrl) {
     // Template fixo com cabeçalho de mídia exige a URL configurada antes do disparo.
     throw badRequest(

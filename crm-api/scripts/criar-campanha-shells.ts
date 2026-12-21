@@ -72,9 +72,12 @@ async function main(): Promise<void> {
   let fail = 0;
   for (const t of campaignShellMetaDefs()) {
     const components: unknown[] = [
-      { type: 'HEADER', format: 'IMAGE', example: { header_handle: [handle] } },
       { type: 'BODY', text: SHELL_BODY_META, example: { body_text: [[SHELL_SAMPLE.name, SHELL_SAMPLE.message]] } },
     ];
+    // Cabeçalho de imagem só nos modelos com imagem; os de texto puro vão sem header.
+    if (t.image) {
+      components.unshift({ type: 'HEADER', format: 'IMAGE', example: { header_handle: [handle] } });
+    }
     if (t.buttons.length) {
       components.push({ type: 'BUTTONS', buttons: t.buttons.map((text) => ({ type: 'QUICK_REPLY', text })) });
     }

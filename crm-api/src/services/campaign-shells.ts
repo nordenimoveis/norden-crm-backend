@@ -21,6 +21,8 @@ export interface CampaignShell {
   label: string;
   /** Textos dos botões (resposta rápida), na ordem. Vazio = sem botão. */
   buttons: string[];
+  /** true = cabeçalho de IMAGEM (exige URL); false = texto puro (sem imagem). */
+  image: boolean;
 }
 
 /** Corpo fixo dos modelos. {{mensagem}} recebe o texto digitado; {{lead_first_name}} é por destinatário. */
@@ -36,14 +38,17 @@ export const SHELL_SAMPLE = {
   message: 'Acaba de ser lançado o SKY, na Agronômica — alto padrão com vista para a baía. Posso te enviar o material completo?',
 };
 
+const CTA3 = ['Tenho interesse', 'Quero visitar', 'Falar com corretor'];
+
 export const CAMPAIGN_SHELLS: CampaignShell[] = [
-  { name: 'norden_campanha', label: 'Sem botão', buttons: [] },
-  { name: 'norden_campanha_cta', label: 'Botão: Tenho interesse', buttons: ['Tenho interesse'] },
-  {
-    name: 'norden_campanha_cta3',
-    label: 'Botões: Tenho interesse · Quero visitar · Falar com corretor',
-    buttons: ['Tenho interesse', 'Quero visitar', 'Falar com corretor'],
-  },
+  // Com imagem (cabeçalho de imagem exige URL).
+  { name: 'norden_campanha', label: 'Com imagem · sem botão', buttons: [], image: true },
+  { name: 'norden_campanha_cta', label: 'Com imagem · botão "Tenho interesse"', buttons: ['Tenho interesse'], image: true },
+  { name: 'norden_campanha_cta3', label: 'Com imagem · 3 botões', buttons: CTA3, image: true },
+  // Sem imagem (texto puro — não precisa de URL).
+  { name: 'norden_texto', label: 'Sem imagem · sem botão', buttons: [], image: false },
+  { name: 'norden_texto_cta', label: 'Sem imagem · botão "Tenho interesse"', buttons: ['Tenho interesse'], image: false },
+  { name: 'norden_texto_cta3', label: 'Sem imagem · 3 botões', buttons: CTA3, image: false },
 ];
 
 const BY_NAME = new Map(CAMPAIGN_SHELLS.map((s) => [s.name, s]));
@@ -71,12 +76,13 @@ export function buildShellCampaign(message: string): { paramSources: string[]; p
 }
 
 /** Definições dos modelos para criação na Graph API da Meta (corpo + botões). */
-export function campaignShellMetaDefs(): { name: string; language: string; category: string; body: string; buttons: string[] }[] {
+export function campaignShellMetaDefs(): { name: string; language: string; category: string; body: string; buttons: string[]; image: boolean }[] {
   return CAMPAIGN_SHELLS.map((s) => ({
     name: s.name,
     language: 'pt_BR',
     category: 'MARKETING',
     body: SHELL_BODY_META,
     buttons: s.buttons,
+    image: s.image,
   }));
 }
