@@ -106,7 +106,8 @@ export default async function campaignRoutes(app: FastifyInstance) {
         filters: AudienceSchema,
         /** Modelo coringa: mensagem personalizada ({{2}}) e imagem do cabeçalho. */
         message: z.string().min(1).max(600).optional(),
-        imageUrl: z.string().url().max(2000).optional(),
+        // Vazio = sem imagem (modelo de texto puro); senão, uma URL válida.
+        imageUrl: z.union([z.literal(''), z.string().url().max(2000)]).optional(),
       })
       .parse(req.body);
     return reply.code(201).send(await svc.createCampaign(b, req.user.id));
