@@ -155,6 +155,7 @@ sai `materiais.nordenimoveis.com.br/<slug>`.
 - [ ] Sem preço/metragem inventada.
 - [ ] Abre bem no **celular** (sem rolagem lateral) e no desktop.
 - [ ] Links internos (lightbox, vídeo, âncoras) funcionando.
+- [ ] **SEO/compartilhamento**: `<link rel="canonical">` e `og:url` com a URL absoluta da landing (`https://materiais.nordenimoveis.com.br/<slug>/`), `og:image` com URL absoluta, e a landing incluída em `sitemap.xml` (raiz desta pasta). O `robots.txt` da raiz aponta para o sitemap.
 
 ---
 
