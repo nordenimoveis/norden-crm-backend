@@ -399,6 +399,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .band-ink2 .fstep .fl{color:var(--muted)}
   .band-ink2 .flow .fnote{color:var(--muted)}
 
+  @media(min-width:760px){.flow-steps.s2{grid-template-columns:repeat(2,1fr)}}
+  .flow-steps.s2 .fn{font-size:clamp(1.35rem,4.6vw,2.4rem);font-variant-numeric:lining-nums tabular-nums}
+
   /* plantas por tipologia: duas por linha, para a planta ficar legível */
   .types.t2{grid-template-columns:1fr}
   @media(min-width:860px){.types.t2{grid-template-columns:repeat(2,1fr)}}
@@ -464,7 +467,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <h1>LUME<small>JURERÊ</small></h1>
       <p class="tagline">Bem-estar desenhado pela luz natural.</p>
       <p class="sub">Apenas 14 apartamentos de 3 ou 4 suítes, de 186 a 282 m² privativos, com vista mar permanente.</p>
-      <div class="meta"><span>Jurerê Tradicional</span><span class="dot"></span><span>Florianópolis</span></div>
+      <div class="meta"><span>Jurerê Tradicional</span><span class="dot"></span><span>Florianópolis</span><span class="dot"></span><span>Entrega em outubro/2031</span></div>
       <div class="cta-row">
         <a class="btn btn-brass" href="#contato" data-wa>Agendar apresentação</a>
         <a class="btn btn-ghost" href="#video">Assistir ao filme</a>
@@ -711,6 +714,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="flow">
+        <p class="fh">Cronograma da obra</p>
+        <div class="flow-steps s2">
+          <div class="fstep"><span class="fn">Setembro/2027</span><span class="fl">Início da obra</span></div>
+          <div class="fstep"><span class="fn">Outubro/2031</span><span class="fl">Entrega prevista</span></div>
+        </div>
+      </div>
+
+      <div class="flow">
         <p class="fh">Como se compõe o investimento</p>
         <p class="measure" style="color:var(--muted);margin-bottom:1.4rem">O valor de cada unidade soma duas partes: a cota do terreno, paga no início, e o custo estimado da construção, pago ao longo da obra. A administração é da Lemos.</p>
         <div class="flow-steps">
@@ -766,7 +777,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="https://instagram.com/nordenimoveis" target="_blank" rel="noopener">@nordenimoveis</a></p>
       </div>
     </div>
-    <p class="disclaimer">Imagens, perspectivas e o filme de apresentação são meramente ilustrativos, mostram a intenção de uso e de ambientação e podem sofrer alterações. Plantas ilustrativas, sem escala; a decoração e o mobiliário não fazem parte do imóvel. As plantas, áreas comuns, privativas e totais podem ser alteradas até a obtenção do alvará de construção. Vagas de garagem para carros médios. Valores "a partir de" referentes à tabela de 16/12/2026, apenas das unidades listadas naquela data, compostos por cota do terreno e custo estimado de construção (referência CUB médio Sinduscon/SC de dezembro/2026), sujeitos a alteração e à disponibilidade. Projeto: D’House. Administração: Lemos Administração de Obras. Atendimento: Norden Imóveis.</p>
+    <p class="disclaimer">Imagens, perspectivas e o filme de apresentação são meramente ilustrativos, mostram a intenção de uso e de ambientação e podem sofrer alterações. Plantas ilustrativas, sem escala; a decoração e o mobiliário não fazem parte do imóvel. As plantas, áreas comuns, privativas e totais podem ser alteradas até a obtenção do alvará de construção. Vagas de garagem para carros médios. Início da obra previsto para setembro de 2027 e entrega prevista para outubro de 2031, datas sujeitas a alteração. Valores "a partir de" referentes à tabela de 16/12/2026, apenas das unidades listadas naquela data, compostos por cota do terreno e custo estimado de construção (referência CUB médio Sinduscon/SC de dezembro/2026), sujeitos a alteração e à disponibilidade. Projeto: D’House. Administração: Lemos Administração de Obras. Atendimento: Norden Imóveis.</p>
   </div>
 </footer>
 
